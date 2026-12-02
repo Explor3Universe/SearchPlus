@@ -189,7 +189,7 @@ The failures of that round were broken down by class, and each class was closed 
 
 Before the revision, the same pair scored 5 / 12 against 6 / 12. The questions were different, so this is a consistent signal rather than a measurement.
 
-Tokens are totals across all questions of a round. In those tests reading the skill cost about 15k tokens per question; the current English `SKILL.md` takes about 8k. There was one run per configuration and the scoring was not blind, so treat these numbers as preliminary. The tests were run on an earlier, Russian-language version of the skill; this English version is a translation and has not been benchmarked on its own yet.
+Tokens are totals across all questions of a round. In those tests reading the skill cost about 15k tokens per question; the current English `SKILL.md` takes about 8k. There was one run per configuration and the scoring was not blind, so treat these numbers as preliminary. The tests were run on an earlier, Russian-language version of the skill. The current English version was then tested in a blind benchmark: 7 models at two effort levels, 252 graded answers. Results, method and limitations are in [benchmark](benchmark/README.md), with an [interactive version](https://explor3universe.github.io/SearchPlus/).
 
 ## Limitations
 
