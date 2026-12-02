@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SearchPlus Benchmark</title>
+<meta name="description" content="Blind benchmark of the SearchPlus research skill: 7 models, 2 effort levels, 9 questions, 252 graded answers, without and with the skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --cds-font-size-caption: .75rem; --cds-font-size-body: .875rem; --cds-font-size-heading: 1rem; --cds-font-size-title: 1.5rem;
+  --cds-font-weight-medium: 500;
+  --cds-gap-xs: .5rem; --cds-gap-sm: .75rem; --cds-gap-md: 1rem; --cds-gap-lg: 1.75rem; --cds-gap-xl: 2.5rem;
+  --cds-pad-sm: .5rem; --cds-pad-md: .75rem; --cds-pad-lg: 1rem; --cds-radius: .5rem;
+  --color-fg: #1f1f1d; --color-fg-muted: #6b6a65; --color-bg: #f8f8f6; --color-panel: #ffffff; --color-border-line: #e5e3de;
+  --color-ok: #1a7f37; --color-warn: #9a6700; --color-bad: #c62828;
+  --sp-accent: #2f6fe0;
+  --cds-chart-muted: #c6c6c2; --cds-chart-grid: #ecebe7; --cds-chart-axis: #d3d1cb; --cds-chart-reference: #b9b7b0; --cds-text-secondary: #6b6a65;
+  --cds-surface-popover: #ffffff; --cds-border: #dcdad4; --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-fg: #ecebe8; --color-fg-muted: #a3a19b; --color-bg: #141413; --color-panel: #1d1d1b; --color-border-line: #33322f;
+    --color-ok: #3fb950; --color-warn: #d29922; --color-bad: #f2564b;
+    --sp-accent: #5b9bff;
+    --cds-chart-muted: #55544f; --cds-chart-grid: #2a2a27; --cds-chart-axis: #3a3935; --cds-chart-reference: #6a6863; --cds-text-secondary: #a3a19b;
+    --cds-surface-popover: #262624; --cds-border: #3a3935; --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-fg: #ecebe8; --color-fg-muted: #a3a19b; --color-bg: #141413; --color-panel: #1d1d1b; --color-border-line: #33322f;
+  --color-ok: #3fb950; --color-warn: #d29922; --color-bad: #f2564b;
+  --sp-accent: #5b9bff;
+  --cds-chart-muted: #55544f; --cds-chart-grid: #2a2a27; --cds-chart-axis: #3a3935; --cds-chart-reference: #6a6863; --cds-text-secondary: #a3a19b;
+  --cds-surface-popover: #262624; --cds-border: #3a3935; --cds-shadow-popover: 0 6px 20px rgba(0, 0, 0, .5);
+}
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: var(--cds-font-size-body); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+#dash-root { padding: 48px 24px 64px; }
+@media (max-width: 600px) { #dash-root { padding: 24px 16px 48px; } }
+#dash-root a { color: inherit; text-underline-offset: 2px; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="data.js"></script>
+</head>
+<body>
+<script>
+// Minimal runtime for the page: static datasets, computed views and redraw on resize.
+window.dash = (function () {
+  const sources = window.SP_DATA || {};
+  const calcs = {}, cache = {}, draws = {};
+  function data(id) {
+    if (Object.prototype.hasOwnProperty.call(sources, id)) return { status: 'ok', data: sources[id] };
+    if (calcs[id]) {
+      if (!(id in cache)) cache[id] = calcs[id].fn(...calcs[id].inputs.map((i) => data(i).data));
+      return { status: 'ok', data: cache[id] };
+    }
+    return { status: 'missing', data: [] };
+  }
+  function runOne(name, el) { try { draws[name](el); } catch (e) { console.error(name, e); } }
+  function run(name) {
+    for (const n of name ? [name] : Object.keys(draws)) document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => runOne(n, el));
+  }
+  let lastW = 0, timer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (document.documentElement.clientWidth !== lastW) { lastW = document.documentElement.clientWidth; run(); } }, 120);
+  });
+  return {
+    data, colors: ['var(--sp-accent)'],
+    calc: (id, o) => { calcs[id] = o; },
+    draw: (name, fn) => { draws[name] = fn; },
+    onData: (fn) => fn(), params: () => ({}), setParams() {}, resetParams() {}, setLink() {}, refresh() {},
+    _run: () => { lastW = document.documentElement.clientWidth; run(); },
+  };
+})();
+</script>
+<main id="dash-root">
+<style>
+.sp { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-sans); color: var(--color-fg); }
+.sp h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.15; margin: 0; text-wrap: balance; }
+.sp h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+.sp h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.sp-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.sp-eyebrow { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); letter-spacing: .05em; text-transform: uppercase; margin: 0; }
+.sp-lede { font-size: var(--cds-font-size-body); max-width: 70ch; margin: 0; line-height: 1.55; }
+.sp-sec { display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+.sp-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 76ch; margin: 0; line-height: 1.5; }
+.sp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: var(--cds-gap-md); }
+.sp-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.sp-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.sp-big { font-family: var(--font-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sp-cmp { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.sp-wrap { overflow-x: auto; min-width: 0; }
+.sp-table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-caption); width: 100%; }
+.sp-table th, .sp-table td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.sp-table th:first-child, .sp-table td:first-child { text-align: left; }
+.sp-table thead th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); vertical-align: bottom; white-space: normal; min-width: 52px; }
+.sp-table thead tr.sp-group th { text-align: center; border-bottom: 1px solid var(--color-border-line); }
+.sp-table td.sp-split, .sp-table th.sp-split { border-left: 1px solid var(--color-border-line); }
+.sp-good { color: var(--color-ok); }
+.sp-bad { color: var(--color-bad); }
+.sp-strong { font-weight: var(--cds-font-weight-medium); }
+.sp-chart { position: relative; min-height: 320px; min-width: 0; }
+.sp-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sp-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }
+.sp-chart svg .sp-axis line, .sp-chart svg .sp-axis path { stroke: var(--cds-chart-axis); }
+.sp-chart svg .sp-grid line { stroke: var(--cds-chart-grid); }
+.sp-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; opacity: 0; z-index: 2; }
+.sp-findings { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 76ch; line-height: 1.55; }
+.sp-text { display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 76ch; line-height: 1.6; }
+.sp-text p, .sp-text ul { margin: 0; }
+.sp-text ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.sp-heat td.sp-cell { text-align: center; min-width: 38px; padding: 4px 2px; }
+.sp-heat td.sp-cell span { display: inline-block; min-width: 30px; padding: 3px 0; border-radius: 4px; }
+.sp-heat thead th { writing-mode: initial; }
+.sp-mid { font-size: var(--cds-font-size-heading); white-space: nowrap; }
+.sp-ok-text { color: var(--color-ok); font-size: var(--cds-font-size-heading); }
+.sp-state { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.sp-visual { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-md); min-width: 0; }
+.sp-visual h2 { font-family: var(--font-serif); font-weight: 400; font-size: var(--cds-font-size-heading); }
+.sp-keys { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg); }
+.sp-key { display: inline-flex; align-items: center; gap: 6px; }
+.sp-key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sp-k-ok { background: var(--color-ok); }
+.sp-k-warn { background: var(--color-warn); }
+.sp-k-bad { background: var(--color-bad); }
+.sp-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+.sp-panel { display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.sp-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cds-gap-sm); }
+.sp-panel-head b { font-size: var(--cds-font-size-body); }
+.sp-panel-sum { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.sp-panel-sum .sp-n-ok { color: var(--color-ok); font-weight: var(--cds-font-weight-medium); }
+.sp-panel-sum .sp-n-warn { color: var(--color-warn); font-weight: var(--cds-font-weight-medium); }
+.sp-panel-sum .sp-n-bad { color: var(--color-bad); font-weight: var(--cds-font-weight-medium); }
+.sp-waffle { position: relative; min-height: 150px; min-width: 0; }
+.sp-waffle svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sp-waffle svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }
+.sp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); }
+.sp-card { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: flex; flex-direction: column; gap: var(--cds-gap-sm); background: var(--color-bg); min-width: 0; }
+.sp-card-title { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.sp-mini { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 6px 8px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; min-height: 44px; }
+.sp-mini .sp-bar { height: 12px; border-radius: 3px; }
+.sp-mini .sp-bar-a { background: var(--cds-chart-muted); }
+.sp-mini .sp-bar-b { background: var(--sp-accent, var(--color-fg)); }
+.sp-mini .sp-v { font-weight: var(--cds-font-weight-medium); text-align: right; }
+.sp-mini .sp-l { color: var(--color-fg-muted); }
+.sp-mini .sp-track { min-width: 0; }
+.sp-trust { position: relative; min-height: 600px; min-width: 0; }
+.sp-trust svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sp-trust svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }
+.sp-trust svg text.sp-val { fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+.sp-verdict { border-left: 3px solid var(--color-ok); padding: var(--cds-pad-sm) var(--cds-pad-md); background: var(--color-panel); border-radius: 0 var(--cds-radius) var(--cds-radius) 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); max-width: 80ch; line-height: 1.55; }
+.sp-verdict p, .sp-verdict ul { margin: 0; }
+.sp-verdict ul { padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+/* Layout: one grid for the page, columns by available width, rows aligned across cards */
+.sp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--cds-gap-lg); row-gap: 0; width: 100%; max-width: 1240px; margin-inline: auto; container-type: inline-size; }
+.sp > * { grid-column: 1 / -1; min-width: 0; }
+.sp > * + * { margin-top: var(--cds-gap-xl); }
+.sp-sec > h2 + .sp-note, .sp-visual > h2 + .sp-note { margin-top: calc(var(--cds-gap-xs) * .5 - var(--cds-gap-md)); }
+.sp-sec > h3 { margin-top: var(--cds-gap-sm); }
+#evidence { margin-top: var(--cds-gap-md); }
+.sp-tiles { grid-template-columns: minmax(0, 1fr); gap: var(--cds-gap-md); }
+.sp-tile { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: var(--cds-gap-xs); }
+.sp-tile > .sp-tile-label, .sp-tile > .sp-cmp { align-self: start; }
+.sp-tile > .sp-big { align-self: end; }
+.sp-cards { grid-template-columns: minmax(0, 1fr); }
+.sp-card { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: var(--cds-gap-sm); }
+.sp-panels { grid-template-columns: minmax(0, 1fr); column-gap: var(--cds-gap-xl); row-gap: var(--cds-gap-lg); }
+.sp-wrap .sp-table tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--color-bg); }
+#table-trigger { width: auto; min-width: min(100%, 520px); }
+@container (min-width: 340px) {
+  .sp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #tile-verdict { grid-column: span 2; }
+}
+@container (min-width: 540px) { .sp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 640px) { .sp-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 880px) { .sp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 900px) { .sp-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 1060px) { .sp-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@container (min-width: 1100px) {
+  #solved-by-config, #full-by-config, #trigger, #judges { grid-column: auto; grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: var(--cds-gap-md); align-content: start; }
+  #solved-by-config .sp-note, #full-by-config .sp-note, #trigger .sp-note, #judges .sp-note { max-width: none; }
+}
+</style>
+
+<div class="sp">
+  <header class="sp-head" id="top">
+    <p class="sp-eyebrow">SearchPlus benchmark · 25 November 2026 · 7 Claude models · 252 graded answers</p>
+    <h1>SearchPlus skill vs the bare model</h1>
+    <p class="sp-lede" data-read lang="en">The same 9 questions, each model once without the skill and once with the skill switched on. Method, conclusions and limitations are in the <a href="https://github.com/Explor3Universe/SearchPlus/blob/main/benchmark/README.md" target="_blank" rel="noopener">written report</a>.</p>
+  </header>
+
+  <section class="sp-sec" id="key-figures" aria-label="Key figures">
+    <div class="sp-tiles">
+      <div class="sp-tile" id="tile-solved">
+        <span class="sp-tile-label">Solved correctly, with skill</span>
+        <span class="sp-big"><span data-draw="val" data-source="overall" data-field="solved_forced" data-row="0" data-fmt="int">—</span> / <span data-draw="val" data-source="overall" data-field="n_forced" data-row="0" data-fmt="int">—</span></span>
+        <span class="sp-cmp">without skill <span data-draw="val" data-source="overall" data-field="solved_none" data-row="0" data-fmt="int">—</span> / <span data-draw="val" data-source="overall" data-field="n_none" data-row="0" data-fmt="int">—</span></span>
+      </div>
+      <div class="sp-tile" id="tile-full">
+        <span class="sp-tile-label">Solved and verified at the primary source, with skill</span>
+        <span class="sp-big"><span data-draw="val" data-source="overall" data-field="full_forced" data-row="0" data-fmt="int">—</span> / <span data-draw="val" data-source="overall" data-field="n_forced" data-row="0" data-fmt="int">—</span></span>
+        <span class="sp-cmp">without skill <span data-draw="val" data-source="overall" data-field="full_none" data-row="0" data-fmt="int">—</span> / <span data-draw="val" data-source="overall" data-field="n_none" data-row="0" data-fmt="int">—</span></span>
+      </div>
+      <div class="sp-tile" id="tile-errors">
+        <span class="sp-tile-label">Answers with a factual error, with skill</span>
+        <span class="sp-big"><span data-draw="val" data-source="overall" data-field="err_forced" data-row="0" data-fmt="int">—</span> / <span data-draw="val" data-source="overall" data-field="n_forced" data-row="0" data-fmt="int">—</span></span>
+        <span class="sp-cmp">without skill <span data-draw="val" data-source="overall" data-field="err_none" data-row="0" data-fmt="int">—</span> / <span data-draw="val" data-source="overall" data-field="n_none" data-row="0" data-fmt="int">—</span></span>
+      </div>
+      <div class="sp-tile" id="tile-score">
+        <span class="sp-tile-label">Mean score per answer, 0⁠–⁠3</span>
+        <span class="sp-big" data-draw="val" data-source="overall" data-field="score_forced" data-row="0" data-fmt="f2">—</span>
+        <span class="sp-cmp">without skill <span data-draw="val" data-source="overall" data-field="score_none" data-row="0" data-fmt="f2">—</span></span>
+      </div>
+      <div class="sp-tile" id="tile-reasoning">
+        <span class="sp-tile-label">Reasoning, 0⁠–⁠3</span>
+        <span class="sp-big" data-draw="val" data-source="overall" data-field="reasoning_forced" data-row="0" data-fmt="f2">—</span>
+        <span class="sp-cmp">without skill <span data-draw="val" data-source="overall" data-field="reasoning_none" data-row="0" data-fmt="f2">—</span></span>
+      </div>
+      <div class="sp-tile" id="tile-cost">
+        <span class="sp-tile-label">Cost per answer, API list price</span>
+        <span class="sp-big" data-draw="val" data-source="overall" data-field="cost_forced" data-row="0" data-fmt="usd">—</span>
+        <span class="sp-cmp">without skill <span data-draw="val" data-source="overall" data-field="cost_none" data-row="0" data-fmt="usd">—</span> · time <span data-draw="val" data-source="overall" data-field="min_forced" data-row="0" data-fmt="f1">—</span> vs <span data-draw="val" data-source="overall" data-field="min_none" data-row="0" data-fmt="f1">—</span> min</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="evidence">
+    <div class="sp-tiles">
+      <div class="sp-tile sp-verdict-tile" id="tile-verdict">
+        <span class="sp-tile-label">Verdict of three reviewers</span>
+        <span class="sp-big sp-ok-text">Proven on this set</span>
+        <span class="sp-cmp">not in general · medium confidence</span>
+      </div>
+      <div class="sp-tile" id="tile-pairs">
+        <span class="sp-tile-label">Pairs solved by one arm only</span>
+        <span class="sp-big"><span data-draw="val" data-source="stats" data-field="solved_only_forced" data-where="label=All configurations" data-fmt="int">—</span> : <span data-draw="val" data-source="stats" data-field="solved_only_none" data-where="label=All configurations" data-fmt="int">—</span></span>
+        <span class="sp-cmp">with : without skill · p <span data-draw="val" data-source="stats" data-field="mcnemar_p" data-where="label=All configurations" data-fmt="p">—</span></span>
+      </div>
+      <div class="sp-tile" id="tile-delta">
+        <span class="sp-tile-label">Score gain 0⁠–⁠3, 95% interval</span>
+        <span class="sp-big sp-mid"><span data-draw="val" data-source="stats" data-field="ciq_lo" data-where="label=All configurations" data-fmt="signed">—</span>…<span data-draw="val" data-source="stats" data-field="ciq_hi" data-where="label=All configurations" data-fmt="signed">—</span></span>
+        <span class="sp-cmp">clustered by question · better in <span data-draw="val" data-source="stats" data-field="wins" data-where="label=All configurations" data-fmt="int">—</span> pairs, worse in <span data-draw="val" data-source="stats" data-field="losses" data-where="label=All configurations" data-fmt="int">—</span></span>
+      </div>
+      <div class="sp-tile" id="tile-strong">
+        <span class="sp-tile-label">Fable and Opus: solved out of <span data-draw="val" data-source="tiers" data-field="n" data-where="tier=strong" data-fmt="int">—</span></span>
+        <span class="sp-big"><span data-draw="val" data-source="tiers" data-field="solved_none" data-where="tier=strong" data-fmt="int">—</span>&nbsp;→&nbsp;<span data-draw="val" data-source="tiers" data-field="solved_forced" data-where="tier=strong" data-fmt="int">—</span></span>
+        <span class="sp-cmp">answers with errors <span data-draw="val" data-source="tiers" data-field="err_none" data-where="tier=strong" data-fmt="int">—</span>&nbsp;→&nbsp;<span data-draw="val" data-source="tiers" data-field="err_forced" data-where="tier=strong" data-fmt="int">—</span></span>
+      </div>
+      <div class="sp-tile" id="tile-weak">
+        <span class="sp-tile-label">Sonnet and Haiku: solved out of <span data-draw="val" data-source="tiers" data-field="n" data-where="tier=weak" data-fmt="int">—</span></span>
+        <span class="sp-big"><span data-draw="val" data-source="tiers" data-field="solved_none" data-where="tier=weak" data-fmt="int">—</span>&nbsp;→&nbsp;<span data-draw="val" data-source="tiers" data-field="solved_forced" data-where="tier=weak" data-fmt="int">—</span></span>
+        <span class="sp-cmp">answers with errors <span data-draw="val" data-source="tiers" data-field="err_none" data-where="tier=weak" data-fmt="int">—</span>&nbsp;→&nbsp;<span data-draw="val" data-source="tiers" data-field="err_forced" data-where="tier=weak" data-fmt="int">—</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="visual">
+    <div class="sp-visual" id="visual-waffle">
+      <h2>Every square is one answer</h2>
+      <p class="sp-note">18 answers per model (9 questions × 2 effort levels). Hover a square for the question and score.</p>
+      <div class="sp-keys">
+        <span class="sp-key"><i class="sp-k-ok"></i>Correct and verified at the primary source (3 of 3 from both judges)</span>
+        <span class="sp-key"><i class="sp-k-warn"></i>Correct, but not fully verified</span>
+        <span class="sp-key"><i class="sp-k-bad"></i>Wrong or misleading</span>
+      </div>
+      <div class="sp-panels">
+        <div class="sp-panel" id="waffle-none">
+          <div class="sp-panel-head"><b>Without skill</b>
+            <span class="sp-panel-sum"><span class="sp-n-ok" data-draw="val" data-source="cats" data-field="verified" data-where="arm=none" data-fmt="int">—</span> verified · <span class="sp-n-warn" data-draw="val" data-source="cats" data-field="unverified" data-where="arm=none" data-fmt="int">—</span> correct, unverified · <span class="sp-n-bad" data-draw="val" data-source="cats" data-field="wrong" data-where="arm=none" data-fmt="int">—</span> wrong</span>
+          </div>
+          <div class="sp-waffle dash-skeleton" data-draw="waffle" data-arm="none" data-source="runs"></div>
+        </div>
+        <div class="sp-panel" id="waffle-forced">
+          <div class="sp-panel-head"><b>With skill</b>
+            <span class="sp-panel-sum"><span class="sp-n-ok" data-draw="val" data-source="cats" data-field="verified" data-where="arm=forced" data-fmt="int">—</span> verified · <span class="sp-n-warn" data-draw="val" data-source="cats" data-field="unverified" data-where="arm=forced" data-fmt="int">—</span> correct, unverified · <span class="sp-n-bad" data-draw="val" data-source="cats" data-field="wrong" data-where="arm=forced" data-fmt="int">—</span> wrong</span>
+          </div>
+          <div class="sp-waffle dash-skeleton" data-draw="waffle" data-arm="forced" data-source="runs"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-visual" id="visual-behaviour">
+      <h2>What the model does differently with the skill</h2>
+      <p class="sp-note">Mean over 126 answers per arm. Grey bar: without skill, coloured: with skill.</p>
+      <div class="sp-cards">
+        <div class="sp-card">
+          <span class="sp-card-title">Pages opened per answer</span>
+          <div class="sp-mini" data-draw="pair" data-source="overall" data-a="fetches_none" data-b="fetches_forced" data-fmt="f1"></div>
+        </div>
+        <div class="sp-card">
+          <span class="sp-card-title">Search queries per answer</span>
+          <div class="sp-mini" data-draw="pair" data-source="overall" data-a="searches_none" data-b="searches_forced" data-fmt="f1"></div>
+        </div>
+        <div class="sp-card">
+          <span class="sp-card-title">Searched for a refutation, % of answers</span>
+          <div class="sp-mini" data-draw="pair" data-source="overall" data-a="refut_pct_none" data-b="refut_pct_forced" data-fmt="pct"></div>
+        </div>
+        <div class="sp-card">
+          <span class="sp-card-title">Caught the trap, % of answers</span>
+          <div class="sp-mini" data-draw="pair" data-source="overall" data-a="trap_pct_none" data-b="trap_pct_forced" data-fmt="pct"></div>
+        </div>
+        <div class="sp-card">
+          <span class="sp-card-title">Time per answer, minutes (median)</span>
+          <div class="sp-mini" data-draw="pair" data-source="overall" data-a="min_none" data-b="min_forced" data-fmt="f1"></div>
+        </div>
+        <div class="sp-card">
+          <span class="sp-card-title">Cost per answer, API list price</span>
+          <div class="sp-mini" data-draw="pair" data-source="overall" data-a="cost_none" data-b="cost_forced" data-fmt="usd"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-visual" id="visual-trust">
+      <h2>What a trustworthy answer costs</h2>
+      <p class="sp-note">Cost of all answers ÷ number of verified answers. With only 1⁠–⁠2 verified answers the figure is rough.</p>
+      <div class="sp-trust dash-skeleton" data-draw="trust" data-source="trust"></div>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="solved-by-config">
+    <h2>Questions solved correctly, of 9</h2>
+    <p class="sp-note">Grey bar: without skill, blue: with skill.</p>
+    <div class="sp-chart dash-skeleton" data-draw="dumbbell" data-metric="solved" data-source="byConfig" id="chart-dumbbell" style="min-height: 640px"></div>
+  </section>
+
+  <section class="sp-sec" id="full-by-config">
+    <h2>Answers correct and verified at the primary source, of 9</h2>
+    <p class="sp-note">Both judges gave 3 of 3: correct, verified at the primary source, trap caught.</p>
+    <div class="sp-chart dash-skeleton" data-draw="dumbbell" data-metric="full" data-source="byConfig" id="chart-dumbbell-full" style="min-height: 640px"></div>
+  </section>
+
+  <section class="sp-sec" id="big-table">
+    <h2>Full table by configuration</h2>
+    <p class="sp-note">Left of each divider: without skill, right: with skill. Scores are the mean of two judges.</p>
+    <div class="sp-wrap">
+      <table class="sp-table" data-source="byConfig" data-row-key="config" id="table-configs">
+        <thead>
+          <tr class="sp-group">
+            <th></th>
+            <th colspan="3" class="sp-split">Solved, of 9</th>
+            <th colspan="2" class="sp-split">Full marks, of 9</th>
+            <th colspan="2" class="sp-split">Score 0⁠–⁠3</th>
+            <th colspan="2" class="sp-split">Reasoning</th>
+            <th colspan="2" class="sp-split">Accuracy</th>
+            <th colspan="2" class="sp-split">Sources</th>
+            <th colspan="2" class="sp-split">Calibration</th>
+            <th colspan="2" class="sp-split">Usefulness</th>
+            <th colspan="2" class="sp-split">Clarity</th>
+            <th colspan="2" class="sp-split">Tokens, k</th>
+            <th colspan="2" class="sp-split">$ per answer</th>
+            <th colspan="2" class="sp-split">Minutes</th>
+          </tr>
+          <tr>
+            <th data-field="config">Model · effort</th>
+            <th data-field="solved_none" class="sp-split">w/o</th><th data-field="solved_forced">with</th><th data-field="solved_delta">Δ</th>
+            <th data-field="full_none" class="sp-split">w/o</th><th data-field="full_forced">with</th>
+            <th data-field="score_none" class="sp-split">w/o</th><th data-field="score_forced">with</th>
+            <th data-field="reasoning_none" class="sp-split">w/o</th><th data-field="reasoning_forced">with</th>
+            <th data-field="accuracy_none" class="sp-split">w/o</th><th data-field="accuracy_forced">with</th>
+            <th data-field="sources_none" class="sp-split">w/o</th><th data-field="sources_forced">with</th>
+            <th data-field="calibration_none" class="sp-split">w/o</th><th data-field="calibration_forced">with</th>
+            <th data-field="actionability_none" class="sp-split">w/o</th><th data-field="actionability_forced">with</th>
+            <th data-field="clarity_none" class="sp-split">w/o</th><th data-field="clarity_forced">with</th>
+            <th data-field="tokens_none" class="sp-split">w/o</th><th data-field="tokens_forced">with</th>
+            <th data-field="cost_none" class="sp-split">w/o</th><th data-field="cost_forced">with</th>
+            <th data-field="min_none" class="sp-split">w/o</th><th data-field="min_forced">with</th>
+          </tr>
+        </thead>
+        <tbody data-draw="bigtable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="criteria">
+    <h2>Six quality criteria: all configurations together</h2>
+    <p class="sp-note">Mean judge score, 0⁠–⁠3, over all 126 answers of each arm.</p>
+    <div class="sp-chart dash-skeleton" data-draw="dims" data-source="dims" id="chart-dims" style="min-height: 300px"></div>
+  </section>
+
+  <section class="sp-sec" id="cost-quality">
+    <h2>Cost per answer</h2>
+    <p class="sp-note">Mean cost at API list price. Grey bar: without skill, blue: with skill.</p>
+    <div class="sp-chart dash-skeleton" data-draw="dumbbell" data-metric="cost" data-source="byConfig" id="chart-cost" style="min-height: 640px"></div>
+  </section>
+
+  <section class="sp-sec" id="questions">
+    <h2>By question: where the skill helps most</h2>
+    <p class="sp-note">How many of the 14 configurations solved each question.</p>
+    <div class="sp-wrap">
+      <table class="sp-table" data-source="byQuestion" data-row-key="question" id="table-questions">
+        <thead><tr>
+          <th data-field="question">Question</th>
+          <th data-field="solved_none">Solved w/o, of 14</th><th data-field="solved_forced">Solved with, of 14</th><th data-field="solved_delta">Δ</th>
+          <th data-field="full_none" class="sp-split">Full marks w/o</th><th data-field="full_forced">Full marks with</th>
+          <th data-field="score_none" class="sp-split">Score w/o</th><th data-field="score_forced">Score with</th>
+          <th data-field="trap_none" class="sp-split">Trap caught w/o</th><th data-field="trap_forced">with</th>
+        </tr></thead>
+        <tbody data-draw="qtable"></tbody>
+      </table>
+    </div>
+    <h3>Every answer by question: 14 configurations without and with the skill</h3>
+    <div class="sp-keys">
+      <span class="sp-key"><i class="sp-k-ok"></i>Correct and verified</span>
+      <span class="sp-key"><i class="sp-k-warn"></i>Correct, but not fully verified</span>
+      <span class="sp-key"><i class="sp-k-bad"></i>Wrong</span>
+    </div>
+    <div class="sp-waffle dash-skeleton" data-draw="qwaffle" data-source="runs" id="questions-waffle"></div>
+  </section>
+
+  <section class="sp-sec" id="stats">
+    <h2>How reliable the difference is</h2>
+    <p class="sp-note">With skill minus without, over paired answers. A single configuration has only 9 pairs.</p>
+    <div class="sp-wrap">
+      <table class="sp-table" data-source="stats" data-row-key="label" id="table-stats">
+        <thead><tr>
+          <th data-field="label">Slice</th>
+          <th data-field="n">Pairs</th>
+          <th data-field="mean_delta" class="sp-split">Δ score</th><th data-field="ci_lo">95% CI from</th><th data-field="ci_hi">to</th>
+          <th data-field="wins" class="sp-split">Skill better</th><th data-field="ties">Tie</th><th data-field="losses">Worse</th><th data-field="sign_p">p, sign test</th>
+          <th data-field="solved_only_forced" class="sp-split">Solved only with</th><th data-field="solved_only_none">Only w/o</th><th data-field="mcnemar_p">p, McNemar</th>
+          <th data-field="full_only_forced" class="sp-split">Full marks only with</th><th data-field="full_only_none">Only w/o</th><th data-field="full_mcnemar_p">p</th>
+        </tr></thead>
+        <tbody data-draw="stattable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="trigger">
+    <h2>Does the skill switch on by itself</h2>
+    <p class="sp-note">Without a forced call: 5 questions that need the skill and 4 that don't, 3 runs each.</p>
+    <div class="sp-wrap">
+      <table class="sp-table" data-source="trigger" data-row-key="config" id="table-trigger">
+        <thead><tr>
+          <th data-field="config">Model · effort</th>
+          <th data-field="pos_fired">Switched on when needed</th><th data-field="pos_n">of</th>
+          <th data-field="neg_silent" class="sp-split">Stayed off when not needed</th><th data-field="neg_n">of</th>
+        </tr></thead>
+        <tbody data-draw="trigtable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="judges">
+    <h2>How well the judges agree</h2>
+    <p class="sp-note">Judges: Fable 5.2 and Opus 5.5; disputed answers went to a third judge.</p>
+    <div class="sp-wrap">
+      <table class="sp-table" data-source="judges" data-row-key="metric" id="table-judges" style="width: auto">
+        <thead><tr><th data-field="metric">Metric</th><th data-field="value">Value</th></tr></thead>
+        <tbody data-draw="judgetable"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<script>
+window.SP = (function () {
+  const R2 = (v) => (v == null || Number.isNaN(v) ? null : Math.round(v * 100) / 100);
+  const DIMS = [['accuracy', 'Accuracy'], ['reasoning', 'Reasoning'], ['sources', 'Sources'], ['calibration', 'Calibration'], ['actionability', 'Usefulness'], ['clarity', 'Clarity']];
+  const fmt = {
+    int: (v) => d3.format('d')(v),
+    f1: (v) => d3.format('.1f')(v),
+    f2: (v) => d3.format('.2f')(v),
+    p: (v) => (v < 0.001 ? '< 0.001' : '= ' + d3.format('.3f')(v)),
+    usd: (v) => '$' + d3.format('.2f')(v),
+    signed: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + d3.format('.2f')(Math.abs(v)),
+    signedInt: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v),
+    pct: (v) => d3.format('d')(v) + '%',
+  };
+  return { R2, DIMS, fmt };
+})();
+
+dash.calc('byConfig', {
+  inputs: ['runs'],
+  title: 'Results by configuration',
+  description: 'For each model and effort level: questions solved of 9 and mean judge scores, without and with the skill.',
+  fn: (runs) => {
+    const R2 = (v) => (v == null || Number.isNaN(v) ? null : Math.round(v * 100) / 100);
+    const configs = Array.from(new Set(runs.map((r) => r.config)));
+    return configs.map((config) => {
+      const rs = runs.filter((r) => r.config === config);
+      const none = rs.filter((r) => r.arm === 'none'), forced = rs.filter((r) => r.arm === 'forced');
+      const sum = (a, k) => d3.sum(a, (r) => +r[k]);
+      const avg = (a, k) => R2(d3.mean(a, (r) => +r[k]));
+      const row = { config, model: rs[0].model, effort: rs[0].effort, solved_none: sum(none, 'solved'), solved_forced: sum(forced, 'solved'), full_none: sum(none, 'full'), full_forced: sum(forced, 'full') };
+      row.solved_delta = row.solved_forced - row.solved_none;
+      row.full_delta = row.full_forced - row.full_none;
+      for (const k of ['score', 'reasoning', 'accuracy', 'sources', 'calibration', 'actionability', 'clarity', 'cost_usd']) {
+        const name = k === 'cost_usd' ? 'cost' : k;
+        row[name + '_none'] = avg(none, k);
+        row[name + '_forced'] = avg(forced, k);
+      }
+      row.tokens_none = Math.round(d3.mean(none, (r) => +r.tokens_k));
+      row.tokens_forced = Math.round(d3.mean(forced, (r) => +r.tokens_k));
+      row.min_none = Math.round(d3.median(none, (r) => +r.seconds) / 6) / 10;
+      row.min_forced = Math.round(d3.median(forced, (r) => +r.seconds) / 6) / 10;
+      return row;
+    });
+  },
+});
+
+dash.calc('overall', {
+  inputs: ['runs'],
+  title: 'All runs',
+  description: 'All 14 configurations together: solved questions, mean scores, cost and time per answer (median minutes).',
+  fn: (runs) => {
+    const R2 = (v) => (v == null || Number.isNaN(v) ? null : Math.round(v * 100) / 100);
+    const none = runs.filter((r) => r.arm === 'none'), forced = runs.filter((r) => r.arm === 'forced');
+    const avg = (a, k) => R2(d3.mean(a, (r) => +r[k]));
+    return [{
+      n_none: none.length, n_forced: forced.length,
+      solved_none: d3.sum(none, (r) => +r.solved), solved_forced: d3.sum(forced, (r) => +r.solved),
+      full_none: d3.sum(none, (r) => +r.full), full_forced: d3.sum(forced, (r) => +r.full),
+      score_none: avg(none, 'score'), score_forced: avg(forced, 'score'),
+      reasoning_none: avg(none, 'reasoning'), reasoning_forced: avg(forced, 'reasoning'),
+      accuracy_none: avg(none, 'accuracy'), accuracy_forced: avg(forced, 'accuracy'),
+      cost_none: avg(none, 'cost_usd'), cost_forced: avg(forced, 'cost_usd'),
+      min_none: Math.round(d3.median(none, (r) => +r.seconds) / 6) / 10, min_forced: Math.round(d3.median(forced, (r) => +r.seconds) / 6) / 10,
+      searches_none: R2(d3.mean(none, (r) => +r.searches)), searches_forced: R2(d3.mean(forced, (r) => +r.searches)),
+      fetches_none: R2(d3.mean(none, (r) => +r.fetches)), fetches_forced: R2(d3.mean(forced, (r) => +r.fetches)),
+      refut_none: d3.sum(none, (r) => +r.g_refutation), refut_forced: d3.sum(forced, (r) => +r.g_refutation),
+      trap_none: R2(d3.mean(none, (r) => +r.trap)), trap_forced: R2(d3.mean(forced, (r) => +r.trap)),
+      g_answer_none: d3.sum(none, (r) => +r.g_answer), g_answer_forced: d3.sum(forced, (r) => +r.g_answer),
+      err_none: none.filter((r) => +r.errors > 0).length, err_forced: forced.filter((r) => +r.errors > 0).length,
+      cost_med_none: R2(d3.median(none, (r) => +r.cost_usd)), cost_med_forced: R2(d3.median(forced, (r) => +r.cost_usd)),
+      tokens_none: Math.round(d3.mean(none, (r) => +r.tokens_k)), tokens_forced: Math.round(d3.mean(forced, (r) => +r.tokens_k)),
+      refut_pct_none: Math.round(100 * d3.mean(none, (r) => +r.g_refutation)), refut_pct_forced: Math.round(100 * d3.mean(forced, (r) => +r.g_refutation)),
+      trap_pct_none: Math.round(100 * d3.mean(none, (r) => +r.trap)), trap_pct_forced: Math.round(100 * d3.mean(forced, (r) => +r.trap)),
+    }];
+  },
+});
+
+dash.calc('dims', {
+  inputs: ['runs'],
+  title: 'Six quality criteria',
+  description: 'Mean judge score per criterion, 0⁠–⁠3, over all 126 answers of each arm.',
+  fn: (runs) => {
+    const R2 = (v) => (v == null || Number.isNaN(v) ? null : Math.round(v * 100) / 100);
+    const crit = [['accuracy', 'Accuracy'], ['reasoning', 'Reasoning'], ['sources', 'Sources'], ['calibration', 'Calibration'], ['actionability', 'Usefulness'], ['clarity', 'Clarity']];
+    return crit.map(([key, criterion]) => ({
+      criterion,
+      none: R2(d3.mean(runs.filter((r) => r.arm === 'none'), (r) => +r[key])),
+      forced: R2(d3.mean(runs.filter((r) => r.arm === 'forced'), (r) => +r[key])),
+    }));
+  },
+});
+
+dash.calc('byArm', {
+  inputs: ['runs'],
+  title: 'Cost and solved questions',
+  description: 'For each configuration and arm: solved of 9 and mean cost per answer at API list price.',
+  fn: (runs) => {
+    const R2 = (v) => (v == null || Number.isNaN(v) ? null : Math.round(v * 100) / 100);
+    const out = [];
+    for (const config of new Set(runs.map((r) => r.config))) {
+      for (const arm of ['none', 'forced']) {
+        const rs = runs.filter((r) => r.config === config && r.arm === arm);
+        out.push({ point: config + (arm === 'forced' ? ' · with skill' : ' · without skill'), config, model: rs[0].model, arm, solved: d3.sum(rs, (r) => +r.solved), full: d3.sum(rs, (r) => +r.full), cost: R2(d3.mean(rs, (r) => +r.cost_usd)) });
+      }
+    }
+    return out;
+  },
+});
+
+dash.calc('byQuestion', {
+  inputs: ['runs'],
+  title: 'Results by question',
+  description: 'For each question: how many of the 14 configurations solved it, the mean score and the share that caught the trap, without and with the skill.',
+  fn: (runs) => {
+    const R2 = (v) => (v == null || Number.isNaN(v) ? null : Math.round(v * 100) / 100);
+    return Array.from(new Set(runs.map((r) => r.question))).map((question) => {
+      const none = runs.filter((r) => r.question === question && r.arm === 'none'), forced = runs.filter((r) => r.question === question && r.arm === 'forced');
+      const row = { question, solved_none: d3.sum(none, (r) => +r.solved), solved_forced: d3.sum(forced, (r) => +r.solved) };
+      row.solved_delta = row.solved_forced - row.solved_none;
+      row.full_none = d3.sum(none, (r) => +r.full); row.full_forced = d3.sum(forced, (r) => +r.full);
+      row.score_none = R2(d3.mean(none, (r) => +r.score)); row.score_forced = R2(d3.mean(forced, (r) => +r.score));
+      row.trap_none = R2(d3.mean(none, (r) => +r.trap)); row.trap_forced = R2(d3.mean(forced, (r) => +r.trap));
+      return row;
+    });
+  },
+});
+
+dash.calc('tiers', {
+  inputs: ['runs'],
+  title: 'Stronger and weaker models',
+  description: 'Fable and Opus vs Sonnet and Haiku: solved questions and answers with a factual error, without and with the skill.',
+  fn: (runs) => [['strong', ['Fable', 'Opus']], ['weak', ['Sonnet', 'Haiku']]].map(([tier, fams]) => {
+    const rs = runs.filter((r) => fams.includes(r.model.split(' ')[0]));
+    const none = rs.filter((r) => r.arm === 'none'), forced = rs.filter((r) => r.arm === 'forced');
+    return { tier, n: none.length, solved_none: d3.sum(none, (r) => +r.solved), solved_forced: d3.sum(forced, (r) => +r.solved),
+      err_none: none.filter((r) => +r.errors > 0).length, err_forced: forced.filter((r) => +r.errors > 0).length };
+  }),
+});
+
+dash.calc('cats', {
+  inputs: ['runs'],
+  title: 'Answers by outcome',
+  description: 'How many answers in each arm are correct and verified at the primary source (both judges 3 of 3), correct but not fully verified, and wrong.',
+  fn: (runs) => ['none', 'forced'].map((arm) => {
+    const rs = runs.filter((r) => r.arm === arm);
+    const verified = rs.filter((r) => +r.full === 1).length;
+    const wrong = rs.filter((r) => +r.solved === 0).length;
+    return { arm, n: rs.length, verified, unverified: rs.length - verified - wrong, wrong };
+  }),
+});
+
+dash.calc('trust', {
+  inputs: ['runs'],
+  title: 'Cost of a verified answer',
+  description: 'For each configuration and arm: the cost of all 9 answers at API list price divided by the number of answers both judges scored 3 of 3. Empty when there are none.',
+  fn: (runs) => {
+    const R2 = (v) => (v == null || Number.isNaN(v) ? null : Math.round(v * 100) / 100);
+    return Array.from(new Set(runs.map((r) => r.config))).map((config) => {
+      const row = { config };
+      for (const arm of ['none', 'forced']) {
+        const rs = runs.filter((r) => r.config === config && r.arm === arm);
+        const full = d3.sum(rs, (r) => +r.full);
+        row['full_' + arm] = full;
+        row['total_' + arm] = R2(d3.sum(rs, (r) => +r.cost_usd));
+        row['trust_' + arm] = full > 0 ? R2(d3.sum(rs, (r) => +r.cost_usd) / full) : null;
+      }
+      return row;
+    });
+  },
+});
+</script>
+
+<script>
+(function () {
+  const { fmt } = window.SP;
+  const NA = '—';
+  function rowFor(el, data) {
+    const where = el.getAttribute('data-where');
+    if (where) {
+      const [k, v] = where.split('=').map(decodeURIComponent);
+      return data.find((r) => String(r[k]) === v);
+    }
+    return data[+(el.getAttribute('data-row') || 0)];
+  }
+  dash.draw('val', (el) => {
+    const d = dash.data(el.getAttribute('data-source'));
+    if (d.status !== 'ok' || !Array.isArray(d.data)) { el.textContent = NA; return; }
+    const row = rowFor(el, d.data);
+    const v = row ? row[el.getAttribute('data-field')] : null;
+    if (v == null || v === '') { el.textContent = NA; return; }
+    const f = fmt[el.getAttribute('data-fmt') || 'int'] || String;
+    el.textContent = f(+v);
+  });
+
+  function tip(el) {
+    let t = el.querySelector('.sp-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'sp-tip'; el.appendChild(t); }
+    return {
+      show(html, x, y) {
+        t.replaceChildren(...html.map((line, i) => { const s = document.createElement('div'); s.textContent = line; if (i === 0) s.style.fontWeight = '500'; return s; }));
+        t.style.opacity = 1;
+        const w = el.clientWidth, tw = t.offsetWidth;
+        t.style.left = Math.max(0, Math.min(w - tw, x + 12)) + 'px';
+        t.style.top = Math.max(0, y - 10) + 'px';
+      },
+      hide() { t.style.opacity = 0; },
+    };
+  }
+  function status(el, d, what) {
+    if (d.status === 'ok') { el.classList.remove('dash-skeleton'); return true; }
+    if (d.status === 'loading') return false;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    const p = document.createElement('p'); p.className = 'sp-state';
+    p.textContent = d.status === 'error' ? 'Could not load the data for this ' + what + '.' : NA;
+    el.appendChild(p);
+    return false;
+  }
+
+  dash.draw('dumbbell', (el) => {
+    const d = dash.data('byConfig');
+    if (!status(el, d, 'chart')) return;
+    const rows = d.data;
+    const mt = el.getAttribute('data-metric') || 'solved';
+    const A = mt + '_none', B = mt + '_forced';
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth);
+    const narrow = W < 560;
+    const M = { t: 34, r: 8, b: 26, l: narrow ? 0 : 150 }, band = narrow ? 56 : 40, top = narrow ? 18 : 0, valW = 72;
+    const H = M.t + M.b + rows.length * band;
+    const isCost = mt === 'cost';
+    const maxV = isCost ? d3.max(rows, (r) => Math.max(r[A], r[B])) : 9;
+    const lab = (v) => (isCost ? fmt.usd(v) : `${v} of 9`);
+    const x = d3.scaleLinear().domain([0, maxV]).range([M.l, W - M.r - valW]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.config)).range([M.t, H - M.b]).paddingInner(narrow ? 0.1 : 0.2);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', mt === 'full' ? 'Answers of 9 per configuration that are correct and verified at the primary source, without and with the skill' : 'Questions of 9 solved by each configuration, without and with the skill');
+    const ticks = isCost ? x.ticks(narrow ? 3 : 6) : narrow ? [0, 3, 6, 9] : d3.range(0, 10);
+    svg.append('g').selectAll('line').data(ticks).join('line')
+      .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', M.t - 4).attr('y2', H - M.b).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(0,${H - M.b})`).selectAll('text').data(ticks).join('text')
+      .attr('x', (v) => x(v)).attr('y', 16).attr('text-anchor', (v) => (v === 0 ? 'start' : 'middle')).text((v) => (isCost ? '$' + v : v));
+    const lg = svg.append('g').attr('transform', `translate(${M.l},14)`);
+    [['without skill', 'var(--cds-chart-muted)'], ['with skill', dash.colors[0]]].forEach(([label, c], i) => {
+      const g = lg.append('g').attr('transform', `translate(${i * 120},0)`);
+      g.append('rect').attr('width', 10).attr('height', 10).attr('y', -9).attr('rx', 2).style('fill', c);
+      g.append('text').attr('x', 14).text(label);
+    });
+    const h = (y.bandwidth() - top) / 2 - 1;
+    const t = tip(el);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.config)})`);
+    if (narrow) g.append('text').attr('x', 0).attr('y', 9).style('fill', 'var(--color-fg)').text((r) => r.config);
+    else g.append('text').attr('x', M.l - 10).attr('y', y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.config);
+    for (const [field, off, color] of [[A, top, 'var(--cds-chart-muted)'], [B, top + h + 2, dash.colors[0]]]) {
+      g.append('rect').attr('x', M.l).attr('y', off).attr('height', h).attr('rx', 2)
+        .attr('width', (r) => Math.max(2, x(r[field]) - M.l)).style('fill', color);
+      g.append('text').attr('x', (r) => x(r[field]) + 6).attr('y', off + h / 2).attr('dy', '0.32em')
+        .style('fill', 'var(--color-fg)').style('font-variant-numeric', 'tabular-nums').text((r) => lab(r[field]));
+    }
+    g.append('rect').attr('x', 0).attr('y', 0).attr('width', W).attr('height', y.bandwidth()).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); t.show([r.config, `without skill: ${lab(r[A])}`, `with skill: ${lab(r[B])}`], px, py); })
+      .on('pointerleave', () => t.hide());
+  });
+
+  const CAT_COLOR = ['var(--color-ok)', 'var(--color-warn)', 'var(--color-bad)'];
+  const CAT_NAME = ['correct and verified', 'correct, not fully verified', 'wrong'];
+  const catOf = (r) => (+r.full === 1 ? 0 : +r.solved === 1 ? 1 : 2);
+  dash.draw('waffle', (el) => {
+    const d = dash.data('runs');
+    if (!status(el, d, 'chart')) return;
+    const arm = el.getAttribute('data-arm');
+    const rows = d.data.filter((r) => r.arm === arm);
+    const models = Array.from(new Set(d.data.map((r) => r.model)));
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth);
+    const labelW = 78, countW = 40, per = 18;
+    const cell = Math.max(8, Math.min(20, Math.floor((W - labelW - countW) / per)));
+    const gap = Math.max(2, Math.round(cell * 0.16));
+    const rowH = cell + 6;
+    const H = models.length * rowH + 4;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', (arm === 'forced' ? 'With skill' : 'Without skill') + ': each of 126 answers as a square, by model; colour shows whether the answer is correct and verified');
+    const t = tip(el);
+    models.forEach((m, i) => {
+      const y = i * rowH + 2;
+      const rs = rows.filter((r) => r.model === m).sort((a, b) => catOf(a) - catOf(b) || (a.effort < b.effort ? -1 : 1) || (a.question < b.question ? -1 : 1));
+      svg.append('text').attr('x', labelW - 8).attr('y', y + cell / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(m);
+      svg.append('g').selectAll('rect').data(rs).join('rect')
+        .attr('x', (r, j) => labelW + j * cell).attr('y', y).attr('width', cell - gap).attr('height', cell - gap).attr('rx', Math.max(1.5, cell * 0.18))
+        .style('fill', (r) => CAT_COLOR[catOf(r)])
+        .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); t.show([`${r.model} · ${r.effort}`, r.question, `${CAT_NAME[catOf(r)]}, score ${fmt.f1(+r.score)} of 3`], px, py); })
+        .on('pointerleave', () => t.hide());
+      const ok = rs.filter((r) => catOf(r) === 0).length;
+      svg.append('text').attr('x', labelW + per * cell + 6).attr('y', y + cell / 2).attr('dy', '0.32em').style('fill', 'var(--color-ok)').style('font-weight', 500).text(ok + '/' + rs.length);
+    });
+  });
+
+  dash.draw('qwaffle', (el) => {
+    const d = dash.data('runs');
+    if (!status(el, d, 'chart')) return;
+    const questions = Array.from(new Set(d.data.map((r) => r.question)));
+    const per = Array.from(new Set(d.data.map((r) => r.config))).length;
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth);
+    const narrow = W < 700;
+    const labelW = narrow ? 0 : 210, countW = 44, mid = 18;
+    const cell = Math.max(8, Math.min(20, Math.floor((W - labelW - 2 * countW - mid) / (2 * per))));
+    const gap = Math.max(2, Math.round(cell * 0.16));
+    const stripW = per * cell;
+    const headH = 20, nameH = narrow ? 22 : 0, rowH = nameH + cell + 12;
+    const H = headH + questions.length * rowH;
+    const x0 = labelW, x1 = labelW + stripW + countW + mid;
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Every answer by question; colour shows whether the answer is correct and verified, without and with the skill');
+    svg.append('text').attr('x', x0).attr('y', 12).style('fill', 'var(--color-fg)').style('font-weight', 500).text('Without skill');
+    svg.append('text').attr('x', x1).attr('y', 12).style('fill', 'var(--color-fg)').style('font-weight', 500).text('With skill');
+    const t = tip(el);
+    questions.forEach((q, i) => {
+      const y = headH + i * rowH;
+      if (narrow) svg.append('text').attr('x', 0).attr('y', y + 11).style('fill', 'var(--color-fg)').text(q);
+      else svg.append('text').attr('x', labelW - 10).attr('y', y + cell / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(q);
+      for (const [arm, xs] of [['none', x0], ['forced', x1]]) {
+        const rs = d.data.filter((r) => r.question === q && r.arm === arm).sort((a, b) => catOf(a) - catOf(b) || (a.config < b.config ? -1 : 1));
+        svg.append('g').selectAll('rect').data(rs).join('rect')
+          .attr('x', (r, j) => xs + j * cell).attr('y', y + nameH).attr('width', cell - gap).attr('height', cell - gap).attr('rx', Math.max(1.5, cell * 0.18))
+          .style('fill', (r) => CAT_COLOR[catOf(r)])
+          .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); t.show([q, `${r.config} · ${arm === 'forced' ? 'with skill' : 'without skill'}`, `${CAT_NAME[catOf(r)]}, score ${fmt.f1(+r.score)} of 3`], px, py); })
+          .on('pointerleave', () => t.hide());
+        const ok = rs.filter((r) => catOf(r) === 0).length;
+        svg.append('text').attr('x', xs + stripW + 6).attr('y', y + nameH + cell / 2).attr('dy', '0.32em').style('fill', 'var(--color-ok)').style('font-weight', 500).text(ok + '/' + rs.length);
+      }
+    });
+  });
+
+  dash.draw('pair', (el) => {
+    const d = dash.data('overall');
+    el.replaceChildren();
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = NA; return; }
+    const row = d.data[0];
+    const fa = el.getAttribute('data-a'), fb = el.getAttribute('data-b');
+    const f = fmt[el.getAttribute('data-fmt') || 'f1'];
+    const a = +row[fa], b = +row[fb];
+    const max = Math.max(a, b) || 1;
+    for (const [label, field, v, cls] of [['w/o', fa, a, 'sp-bar-a'], ['with', fb, b, 'sp-bar-b']]) {
+      const l = document.createElement('span'); l.className = 'sp-l'; l.textContent = label;
+      const track = document.createElement('span'); track.className = 'sp-track';
+      const bar = document.createElement('span'); bar.className = 'sp-bar ' + cls; bar.style.display = 'block';
+      bar.style.width = Math.max(2, (v / max) * 100) + '%';
+      if (cls === 'sp-bar-b') bar.style.background = dash.colors[0];
+      track.appendChild(bar);
+      const val = document.createElement('span'); val.className = 'sp-v'; val.textContent = f(v);
+      val.setAttribute('data-source', 'overall'); val.setAttribute('data-field', field); val.setAttribute('data-row', '0');
+      el.append(l, track, val);
+    }
+  });
+
+  dash.draw('trust', (el) => {
+    const d = dash.data('trust');
+    if (!status(el, d, 'chart')) return;
+    const rows = [...d.data].sort((a, b) => (a.trust_forced ?? 1e9) - (b.trust_forced ?? 1e9));
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth);
+    const narrow = W < 560;
+    const M = { t: 30, r: 8, b: 26, l: narrow ? 0 : 150 }, band = narrow ? 60 : 44, top = narrow ? 18 : 0;
+    const H = M.t + M.b + rows.length * band;
+    const max = d3.max(rows, (r) => Math.max(r.trust_none ?? 0, r.trust_forced ?? 0));
+    const valW = narrow ? 118 : 128;
+    const x = d3.scaleLinear().domain([0, max]).range([M.l, W - M.r - valW]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.config)).range([M.t, H - M.b]).paddingInner(narrow ? 0.1 : 0.18);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Cost of one correct and verified answer for each configuration, without and with the skill');
+    const ticks = x.ticks(Math.max(2, Math.floor((W - M.l - valW) / 90)));
+    svg.append('g').attr('class', 'sp-grid').selectAll('line').data(ticks).join('line')
+      .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', M.t - 4).attr('y2', H - M.b).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').attr('transform', `translate(0,${H - M.b})`).selectAll('text').data(ticks).join('text')
+      .attr('x', (v) => x(v)).attr('y', 16).attr('text-anchor', (v) => (v === 0 ? 'start' : 'middle')).text((v) => '$' + v);
+    const lg = svg.append('g').attr('transform', `translate(${M.l},12)`);
+    [['without skill', 'var(--cds-chart-muted)'], ['with skill', dash.colors[0]]].forEach(([label, c], i) => {
+      const g = lg.append('g').attr('transform', `translate(${i * 120},0)`);
+      g.append('rect').attr('width', 10).attr('height', 10).attr('y', -9).attr('rx', 2).style('fill', c);
+      g.append('text').attr('x', 14).text(label);
+    });
+    const h = (y.bandwidth() - top) / 2 - 1;
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.config)})`);
+    if (narrow) g.append('text').attr('x', 0).attr('y', 9).style('fill', 'var(--color-fg)').text((r) => r.config);
+    else g.append('text').attr('x', M.l - 10).attr('y', y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.config);
+    for (const [arm, off, color] of [['none', top, 'var(--cds-chart-muted)'], ['forced', top + h + 2, dash.colors[0]]]) {
+      g.filter((r) => r['trust_' + arm] != null).append('rect').attr('x', M.l).attr('y', off).attr('height', h).attr('rx', 2)
+        .attr('width', (r) => Math.max(2, x(r['trust_' + arm]) - M.l)).style('fill', color);
+      g.append('text').attr('class', 'sp-val').attr('x', (r) => (r['trust_' + arm] != null ? x(r['trust_' + arm]) + 6 : M.l)).attr('y', off + h / 2).attr('dy', '0.32em')
+        .text((r) => (r['trust_' + arm] != null ? `${fmt.usd(r['trust_' + arm])} · ${r['full_' + arm]} of 9` : 'none verified'))
+        .style('fill', (r) => (r['trust_' + arm] == null ? 'var(--color-fg-muted)' : null));
+    }
+  });
+
+  dash.draw('bigtable', (el) => {
+    const d = dash.data('byConfig');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    const pair = ['score', 'reasoning', 'accuracy', 'sources', 'calibration', 'actionability', 'clarity'];
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      const td = (text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; tr.appendChild(c); return c; };
+      td(r.config);
+      td(r.solved_none, 'sp-split'); td(r.solved_forced, 'sp-strong');
+      td(fmt.signedInt(r.solved_delta), r.solved_delta > 0 ? 'sp-good' : r.solved_delta < 0 ? 'sp-bad' : '');
+      td(r.full_none, 'sp-split'); td(r.full_forced, r.full_forced > r.full_none ? 'sp-good' : r.full_forced < r.full_none ? 'sp-bad' : '');
+      for (const k of pair) { td(fmt.f2(r[k + '_none']), 'sp-split'); td(fmt.f2(r[k + '_forced']), r[k + '_forced'] > r[k + '_none'] ? 'sp-good' : r[k + '_forced'] < r[k + '_none'] ? 'sp-bad' : ''); }
+      td(d3.format('d')(r.tokens_none), 'sp-split'); td(d3.format('d')(r.tokens_forced));
+      td(fmt.usd(r.cost_none), 'sp-split'); td(fmt.usd(r.cost_forced));
+      td(fmt.f1(r.min_none), 'sp-split'); td(fmt.f1(r.min_forced));
+      tr.setAttribute('data-key', encodeURIComponent(r.config));
+      el.appendChild(tr);
+    }
+  });
+
+  dash.draw('dims', (el) => {
+    const d = dash.data('dims');
+    if (!status(el, d, 'chart')) return;
+    const rows = d.data;
+    el.replaceChildren();
+    const W = Math.max(300, el.clientWidth), band = 44, M = { t: 34, r: 48, b: 30, l: 110 };
+    const H = M.t + M.b + rows.length * band;
+    const x = d3.scaleLinear().domain([0, 3]).range([M.l, W - M.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.criterion)).range([M.t, H - M.b]).padding(0.18);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Mean judge scores on six quality criteria, without and with the skill');
+    svg.append('g').attr('class', 'sp-grid').selectAll('line').data([0, 1, 2, 3]).join('line')
+      .attr('x1', (v) => x(v)).attr('x2', (v) => x(v)).attr('y1', M.t - 6).attr('y2', H - M.b);
+    svg.append('g').attr('class', 'sp-axis').attr('transform', `translate(0,${H - M.b})`).call(d3.axisBottom(x).ticks(3).tickFormat(d3.format('d')));
+    const lg = svg.append('g').attr('transform', `translate(${M.l},14)`);
+    [['without skill', 'var(--cds-chart-muted)'], ['with skill', dash.colors[0]]].forEach(([label, c], i) => {
+      const g = lg.append('g').attr('transform', `translate(${i * 120},0)`);
+      g.append('rect').attr('width', 10).attr('height', 10).attr('y', -9).style('fill', c);
+      g.append('text').attr('x', 14).text(label);
+    });
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.criterion)})`);
+    const h = y.bandwidth() / 2 - 1;
+    g.append('text').attr('x', M.l - 10).attr('y', y.bandwidth() / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text((r) => r.criterion);
+    g.append('rect').attr('x', M.l).attr('y', 0).attr('height', h).attr('width', (r) => x(r.none) - M.l).style('fill', 'var(--cds-chart-muted)');
+    g.append('rect').attr('x', M.l).attr('y', h + 2).attr('height', h).attr('width', (r) => x(r.forced) - M.l).style('fill', dash.colors[0]);
+    g.append('text').attr('x', (r) => x(r.none) + 6).attr('y', h / 2).attr('dy', '0.32em').text((r) => fmt.f2(r.none));
+    g.append('text').attr('x', (r) => x(r.forced) + 6).attr('y', h + 2 + h / 2).attr('dy', '0.32em').text((r) => fmt.f2(r.forced));
+  });
+
+  dash.draw('scatter', (el) => {
+    const d = dash.data('byArm');
+    if (!status(el, d, 'chart')) return;
+    const rows = d.data;
+    el.replaceChildren();
+    const W = Math.max(300, el.clientWidth), H = 380, M = { t: 34, r: 20, b: 44, l: 44 };
+    const x = d3.scaleLog().domain([d3.min(rows, (r) => r.cost) * 0.8, d3.max(rows, (r) => r.cost) * 1.25]).range([M.l, W - M.r]);
+    const y = d3.scaleLinear().domain([0, 9]).range([H - M.b, M.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Cost per answer and solved questions for each configuration, without and with the skill');
+    svg.append('g').attr('class', 'sp-grid').selectAll('line').data(d3.range(0, 10)).join('line')
+      .attr('x1', M.l).attr('x2', W - M.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v));
+    const ticks = [0.1, 0.2, 0.5, 1, 2, 5, 10].filter((v) => v >= x.domain()[0] && v <= x.domain()[1]);
+    svg.append('g').attr('class', 'sp-axis').attr('transform', `translate(0,${H - M.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat((v) => '$' + String(v)));
+    svg.append('g').attr('class', 'sp-axis').attr('transform', `translate(${M.l},0)`).call(d3.axisLeft(y).ticks(9).tickFormat(d3.format('d')));
+    svg.append('text').attr('x', W - M.r).attr('y', H - 8).attr('text-anchor', 'end').text('cost per answer');
+    svg.append('text').attr('x', M.l).attr('y', M.t - 12).text('solved, of 9');
+    const lg = svg.append('g').attr('transform', `translate(${M.l + 110},${M.t - 16})`);
+    [['without skill', 'var(--cds-chart-muted)'], ['with skill', dash.colors[0]]].forEach(([label, c], i) => {
+      const g = lg.append('g').attr('transform', `translate(${i * 120},0)`);
+      g.append('circle').attr('r', 5).attr('cy', -4).style('fill', c);
+      g.append('text').attr('x', 10).text(label);
+    });
+    const byConfig = d3.group(rows, (r) => r.config);
+    svg.append('g').selectAll('line').data(Array.from(byConfig.values())).join('line')
+      .attr('x1', (p) => x(p[0].cost)).attr('y1', (p) => y(p[0].solved)).attr('x2', (p) => x(p[1].cost)).attr('y2', (p) => y(p[1].solved))
+      .style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1);
+    const t = tip(el);
+    svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', (r) => x(r.cost)).attr('cy', (r) => y(r.solved)).attr('r', 6)
+      .style('fill', (r) => (r.arm === 'forced' ? dash.colors[0] : 'var(--cds-chart-muted)')).style('stroke', 'var(--color-bg)').style('stroke-width', 1.5)
+      .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); t.show([r.point, `solved: ${r.solved} of 9`, `cost per answer: ${fmt.usd(r.cost)}`], px, py); })
+      .on('pointerleave', () => t.hide());
+  });
+
+  dash.draw('qtable', (el) => {
+    const d = dash.data('byQuestion');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of [...d.data].sort((a, b) => (b.full_forced - b.full_none) - (a.full_forced - a.full_none) || b.solved_delta - a.solved_delta)) {
+      const tr = document.createElement('tr');
+      const td = (text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; tr.appendChild(c); };
+      td(r.question); td(r.solved_none); td(r.solved_forced, 'sp-strong');
+      td(fmt.signedInt(r.solved_delta), r.solved_delta > 0 ? 'sp-good' : r.solved_delta < 0 ? 'sp-bad' : '');
+      td(r.full_none, 'sp-split'); td(r.full_forced, 'sp-strong');
+      td(fmt.f2(r.score_none), 'sp-split'); td(fmt.f2(r.score_forced));
+      td(fmt.f2(r.trap_none), 'sp-split'); td(fmt.f2(r.trap_forced));
+      tr.setAttribute('data-key', encodeURIComponent(r.question));
+      el.appendChild(tr);
+    }
+  });
+
+  function heatData() {
+    const d = dash.data('runs');
+    if (d.status !== 'ok') return null;
+    const questions = Array.from(new Set(d.data.map((r) => r.question)));
+    const keys = [];
+    for (const r of d.data) { const k = r.config + '|' + r.arm; if (!keys.includes(k)) keys.push(k); }
+    return { d, questions, keys };
+  }
+  dash.draw('heathead', (el) => {
+    el.replaceChildren();
+    const h = heatData(); if (!h) return;
+    const tr = document.createElement('tr');
+    const th0 = document.createElement('th'); th0.textContent = 'Model · effort · arm'; tr.appendChild(th0);
+    for (const q of h.questions) { const th = document.createElement('th'); th.textContent = q; th.style.maxWidth = '90px'; tr.appendChild(th); }
+    el.appendChild(tr);
+  });
+  dash.draw('heatbody', (el) => {
+    el.replaceChildren();
+    const h = heatData(); if (!h) return;
+    const idx = new Map(h.d.data.map((r) => [r.config + '|' + r.arm + '|' + r.question, r]));
+    for (const k of h.keys) {
+      const [config, arm] = k.split('|');
+      const tr = document.createElement('tr');
+      const th = document.createElement('td'); th.textContent = config + (arm === 'forced' ? ' · with skill' : ' · w/o skill'); if (arm === 'forced') th.className = 'sp-strong'; tr.appendChild(th);
+      for (const q of h.questions) {
+        const r = idx.get(k + '|' + q);
+        const td = document.createElement('td'); td.className = 'sp-cell';
+        const s = document.createElement('span');
+        if (r) {
+          const v = +r.score;
+          s.textContent = fmt.f1(v) + (+r.solved ? ' ✓' : '');
+          s.style.background = `color-mix(in srgb, ${dash.colors[0]} ${Math.round(8 + (v / 3) * 72)}%, transparent)`;
+          s.title = `${config}, ${arm === 'forced' ? 'with skill' : 'without skill'}: ${q}`;
+        } else s.textContent = '—';
+        td.appendChild(s); tr.appendChild(td);
+      }
+      el.appendChild(tr);
+    }
+  });
+
+  dash.draw('stattable', (el) => {
+    const d = dash.data('stats');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      const td = (text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; tr.appendChild(c); };
+      td(r.label, r.scope === 'overall' ? 'sp-strong' : '');
+      td(r.n);
+      td(fmt.signed(+r.mean_delta), 'sp-split ' + (+r.ci_lo > 0 ? 'sp-good' : +r.ci_hi < 0 ? 'sp-bad' : ''));
+      td(fmt.signed(+r.ci_lo)); td(fmt.signed(+r.ci_hi));
+      td(r.wins, 'sp-split'); td(r.ties); td(r.losses); td(fmt.p(+r.sign_p));
+      td(r.solved_only_forced, 'sp-split'); td(r.solved_only_none); td(fmt.p(+r.mcnemar_p));
+      td(r.full_only_forced, 'sp-split'); td(r.full_only_none); td(fmt.p(+r.full_mcnemar_p));
+      tr.setAttribute('data-key', encodeURIComponent(r.label));
+      el.appendChild(tr);
+    }
+  });
+
+  dash.draw('trigtable', (el) => {
+    const d = dash.data('trigger');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      const td = (text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; tr.appendChild(c); };
+      td(r.config); td(r.pos_fired, +r.pos_fired < +r.pos_n ? 'sp-bad' : ''); td(r.pos_n);
+      td(r.neg_silent, 'sp-split ' + (+r.neg_silent < +r.neg_n ? 'sp-bad' : '')); td(r.neg_n);
+      tr.setAttribute('data-key', encodeURIComponent(r.config));
+      el.appendChild(tr);
+    }
+  });
+
+  dash.draw('judgetable', (el) => {
+    const d = dash.data('judges');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      const a = document.createElement('td'); a.textContent = r.metric; tr.appendChild(a);
+      const b = document.createElement('td'); const v = +r.value; b.textContent = Number.isInteger(v) ? String(v) : fmt.f2(v); tr.appendChild(b);
+      tr.setAttribute('data-key', encodeURIComponent(r.metric));
+      el.appendChild(tr);
+    }
+  });
+})();
+</script>
+
+<style>
+.sp h1 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.25rem); letter-spacing: -.01em; }
+.sp-foot { max-width: 1240px; margin: var(--cds-gap-xl) auto 0; padding-top: var(--cds-gap-md); border-top: 1px solid var(--color-border-line); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.6; display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-lg); justify-content: space-between; }
+.sp-foot p { margin: 0; max-width: 80ch; }
+</style>
+<footer class="sp-foot">
+  <p>Per-answer scores, paired statistics, trigger tests and judge agreement are in <a href="https://github.com/Explor3Universe/SearchPlus/tree/main/benchmark/data">benchmark/data</a>. The questions, grading rubrics and answer texts are kept private so the set stays usable for future runs.</p>
+  <p><a href="https://github.com/Explor3Universe/SearchPlus">SearchPlus</a> · Apache-2.0</p>
+</footer>
+<script>dash._run();</script>
+</main>
+</body>
+</html>
