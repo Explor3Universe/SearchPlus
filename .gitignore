@@ -2,9 +2,6 @@
 lab/
 .opencode/
 
-# Eval run outputs
-evals/results/
-
 # OS files
 .DS_Store
 Thumbs.db

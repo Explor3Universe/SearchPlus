@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Removed
+
+- The `evals/` suite. The benchmark is now kept private; only its results will be published.
+
 ## [1.1.1] — 2026-11-19
 
 ### Added

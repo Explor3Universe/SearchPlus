@@ -260,20 +260,6 @@ Or copy the `skills/searchplus/` folder into your agent's skills directory by ha
 
 Answer quality has so far been tested only in Claude Code; in the other agents, installation and skill discovery were checked.
 
-## Evals
-
-The `evals/` folder holds a suite for `claude plugin eval`:
-
-- **trigger** cases check that the skill switches on for changeable facts and stays off for timeless facts, math, shell commands and explicit requests for a quick answer. They are cheap: each run is cut off after three turns on purpose, so the report marks it as stopped at the turn limit, and only the score matters. Allow the web tools, as in real work: without them a model may not reach for a research skill at all;
-- **behavior** cases replay real questions from the tests and check the answer: a refutation search, pages actually read, no internal jargon, and the facts against a reference. They are expensive.
-
-```bash
-claude plugin eval . --tag trigger --allow-tools WebSearch WebFetch
-claude plugin eval . --tag web --allow-tools WebSearch WebFetch --runs 1
-```
-
-The behavior cases are pinned to 19 November 2026. Their references were checked at the owners' sources on that date and will go out of date; the grader accepts a different answer if it is backed by a newer page from the owner.
-
 ## License
 
 [Apache License 2.0](LICENSE)
