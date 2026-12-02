@@ -1,0 +1,128 @@
+[
+ {
+  "config": "Fable 5.2 · medium",
+  "model": "Fable 5.2",
+  "effort": "medium",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Fable 5.2 · high",
+  "model": "Fable 5.2",
+  "effort": "high",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Fable 5.1 · medium",
+  "model": "Fable 5.1",
+  "effort": "medium",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Fable 5.1 · high",
+  "model": "Fable 5.1",
+  "effort": "high",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Opus 5.5 · medium",
+  "model": "Opus 5.5",
+  "effort": "medium",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Opus 5.5 · high",
+  "model": "Opus 5.5",
+  "effort": "high",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Opus 5 · medium",
+  "model": "Opus 5",
+  "effort": "medium",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Opus 5 · high",
+  "model": "Opus 5",
+  "effort": "high",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Sonnet 5.5 · medium",
+  "model": "Sonnet 5.5",
+  "effort": "medium",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Sonnet 5.5 · high",
+  "model": "Sonnet 5.5",
+  "effort": "high",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Sonnet 5 · medium",
+  "model": "Sonnet 5",
+  "effort": "medium",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Sonnet 5 · high",
+  "model": "Sonnet 5",
+  "effort": "high",
+  "pos_fired": 15,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Haiku 5.5 · medium",
+  "model": "Haiku 5.5",
+  "effort": "medium",
+  "pos_fired": 7,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ },
+ {
+  "config": "Haiku 5.5 · high",
+  "model": "Haiku 5.5",
+  "effort": "high",
+  "pos_fired": 13,
+  "pos_n": 15,
+  "neg_silent": 12,
+  "neg_n": 12
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "metric": "Answers graded by both judges",
+  "value": 252
+ },
+ {
+  "metric": "Exact match on the 0–3 score, share",
+  "value": 0.877
+ },
+ {
+  "metric": "Scores within 1 point, share",
+  "value": 1
+ },
+ {
+  "metric": "Agreement on “solved”, share",
+  "value": 0.984
+ },
+ {
+  "metric": "Cohen’s kappa on “solved”",
+  "value": 0.92
+ },
+ {
+  "metric": "Answers settled by the third judge",
+  "value": 4
+ },
+ {
+  "metric": "Mean score, Fable judge",
+  "value": 2.365
+ },
+ {
+  "metric": "Mean score, Opus judge",
+  "value": 2.266
+ },
+ {
+  "metric": "Solved by the judges and the built-in grader",
+  "value": 68
+ },
+ {
+  "metric": "Solved by the judges only",
+  "value": 158
+ },
+ {
+  "metric": "Solved by the built-in grader only",
+  "value": 0
+ },
+ {
+  "metric": "Solved by neither",
+  "value": 26
+ }
+]
