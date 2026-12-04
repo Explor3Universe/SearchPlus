@@ -61,8 +61,9 @@ Dictionary of death verbs:
 Types of counter-queries by situation:
 
 - **operation of a service/line/company:** `[X] closed 2026`, `[X] больше не работает`, `[X] suspended`;
+- **something announced or planned (a launch, a new rule, a fee, a removal):** `[X] delayed`, `[X] postponed`, `[X] pushed back`, `[X] "no date"`, `[X] not yet in force`, `[X] отложен`, `[X] перенесён`, `[X] verschoben`, `[X] reporté` + year — and the newest dated item that quotes the owner's current wording;
 - **access condition:** `[X] requires …`, `[X] … required`, `[X] impossible without …` — plus going straight to the owner's documentation, billing and terms (`site:[owner domain] docs …`);
-- **cause query (causal check):** `why X closed`, `X reform reason`, `почему X закрылся`, `למה X נסגר` + years — a change in the state of the world should have a causal mechanism (details — `verification.md`, "The cause query");
+- **cause query (when a change or refutation is unexplained by the owner):** `why X closed`, `X reform reason`, `почему X закрылся`, `למה X נסגר` + years — a change in the state of the world should have a causal mechanism (details — `verification.md`, "The cause query");
 - **technical:** `X deprecated`, `X broken`, `X security issue`, `X known issue`, `X gotcha`, `X regression`;
 - **live complaints:** `X reddit`, `X HN`, `X критика` (RU axis);
 - **comparison:** `X vs Y` — how the candidate is worse than the alternatives.

@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- The skill's `description` now says when to load it: before answering and before any web search of your own, even for a single fact on one official page.
+- The core runs from a written plan: before the first search, one line per load-bearing claim (its owner, where the owner publishes changes, the counter-query); before the answer, a check of every line. The plan covers what the question takes for granted, every option the answer will present and every item the user asked about.
+- Core rule 8, "Know when you are done": three checks close each load-bearing claim (the owner's page, the owner's changes and exceptions for the target date, one counter-query read through). It is a floor for short runs and a ceiling for long ones; saturation now governs discovery only.
+- Cited means opened: a URL in the answer is a page opened in the session or is marked "(not opened)"; "confirmed" is written only next to an opened page. A search summary is neither a source nor a judge.
+- Instructions and computed values are claims: commands, flags, config lines and menu paths are checked in the tool's own documentation or labeled "from memory, not run"; dates and day counts are recomputed.
+- Forecasts and postponements: a future-tense statement is a forecast until the owner fixes an effective date; a change is tracked as announced → scheduled → in force, postponed or cancelled. Counter-queries gained slip words (delayed, postponed) and target-month queries.
+- Unreadable pages are handled by the type of failure (403, script-only page, rate limit, composed address, binary PDF) with an ordered list of other routes; a failed fetch no longer ends the research, and the answer stays usable when the owner could not be read.
+- "Not verified" labels a page that was tried and could not be opened, never a whole option or a requested item; unchecked details the user doesn't need are left out instead of being added "from memory".
+- A workaround the provider neither documents nor forbids is presented as an option of its own, with its risk, below confirmed routes, instead of being dropped.
+- The strictest-value rule now also covers a requirement value known only from memory or from one secondary source. The absence rule is scoped to things that have operated; whether something announced applies is decided by its effective date.
+- The cause query is run when the owner does not explain a change; the research log goes to a file only when a file tool is available.
+
 ### Removed
 
 - The `evals/` suite. The benchmark is now kept private; only its results will be published.

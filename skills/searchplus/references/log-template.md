@@ -2,7 +2,7 @@
 
 The log is kept from the first minute and updated **immediately** after every query. Before every new query — a check against the log: am I repeating myself?
 
-When to move it to a file: the "Deep research" level or more than ~15 expected queries → `research-log.md` in a temporary folder or one the user specifies (not in the project's working directory). For short tasks — an internal log of the same format.
+The log lives in your working notes. Move it to a file only at the "Deep research" level and only if a file tool is available → `research-log.md` in a temporary folder or one the user specifies (not in the project's working directory). Never mention the log, tools or files in the answer.
 
 Query statuses:
 
@@ -12,7 +12,7 @@ Query statuses:
 - `CONTRA` — contradicts what was already found (the most valuable status);
 - `STALE` — the source is alive, but the fact in it is outdated;
 - `OFFSCOPE` — the source is about a neighboring object, another segment, another date or condition: a vote neither FOR nor AGAINST the target claim;
-- `BLOCKED` — the source was not read (captcha, 403, empty page, headings only). This is not "checked" and not GARBAGE: change the access method, not the address on the same domain.
+- `BLOCKED` — the source was not read (captcha, 403, empty page, headings only). This is not "checked" and not GARBAGE: react by the type of failure (SKILL.md, "How to read a source").
 
 ---
 

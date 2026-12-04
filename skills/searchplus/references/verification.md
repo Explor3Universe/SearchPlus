@@ -53,6 +53,14 @@ Dictionary of death verbs:
 
 For access conditions add the requirement form: `X requires …`, `X … required`, `X impossible without …`.
 
+For anything announced or planned (a launch, a new rule, a fee, a removal) add slip verbs to the death verbs:
+
+- EN: delayed, postponed, pushed back, slipped, "no date", not yet in force
+- RU: отложен, перенесён, сдвинут, ещё не действует
+- DE / FR / ES: verschoben / reporté / aplazado
+
+For a target period use temporary-change words with the **target month and year**: disruption, maintenance, outage, temporary closure, timetable change, new rules from; ремонт, изменение расписания, новые правила с; Störung, Bauarbeiten; travaux, perturbations; obras, interrupción; 施工, 临时调整.
+
 Passed if the results were **read** (owner documents in the results opened), no news of the death of this very object was found, **and** check 3 was done.
 
 ### 3. Primary liveness — by the owner's layers
@@ -119,7 +127,7 @@ Weighing rules:
 
 ## The cause query: a causal check
 
-A change in the state of the world almost always has a **mechanism**: a reform, a law, a bankruptcy, a revoked license, repairs, a policy change, a crisis, a court ruling. Before a verdict, look for it with a query.
+A change in the state of the world almost always has a **mechanism**: a reform, a law, a bankruptcy, a revoked license, repairs, a policy change, a crisis, a court ruling. If the owner's notice states the reason and the date, that is the cause. If a change or a refutation is unexplained, or the guides agree while the owner is silent, look for the mechanism with a query before a verdict.
 
 **Formula:** `why/почему/为什么 + X + closed/stopped/cancelled/shut down` + years; for temporary changes — `X repairs / works / maintenance / closure + period`.
 
@@ -175,12 +183,17 @@ Each failure is a class, not a case. Recognize it by its sign.
 | **A claim after the inventory** | An inference, a detail from memory or a command appeared while writing and passed unchecked | Inventory on the draft |
 | **Passed to the user** | "Check it yourself", though the owner publishes the answer | Resolve with the owner |
 | **A hint in the question to the page** | The expected answer put into the request to the reading tool | Neutral question, verbatim quotes |
-| **A summary instead of a source** | A conclusion taken from a search tool's result or a page retelling; no verbatim quote | A summary is a lead; a statement rests on a quote |
+| **A summary instead of a source** | A conclusion or a weighing ("most sources say…", "a single blog, unconfirmed") taken from a search tool's result or a page retelling; no verbatim quote | A summary is a lead; a statement rests on a quote; weigh by date, owner and cause yourself |
 | **Silence of the base taken for the rule** | The base page does not mention the user's case, and the general rule applied without searching for exceptions | Search for the owner's exceptions; the rule's condition draws its boundary |
 | **Old value despite a new one found** | A new value with an effective date before the target date found but presented as "not confirmed", with the old one as primary | Check in the official publication channel; the new one is likely in force |
 | **The wrong official body** | Of two disagreeing official sources, the first one at hand taken | The owner is the one who applies the rule; an unresolved requirement — at the stricter value, with an explanation |
 | **Third-party retelling while the owner is unavailable** | The official page didn't open — and the answer is built on retellings | The owner's mirrors, search across its domains |
-| **A guessed address** | A URL composed by guesswork; a 404 taken as an answer | Addresses only from the results and from links |
+| **A guessed address** | A URL composed by guesswork; a 404 taken as an answer | Addresses only from the results and from links; search for the page |
+| **Cited but not opened** | Many searches, few opened pages; URLs from search results stand in the answer as sources; "confirmed" matches a search summary's own conclusion | Cited means opened; the rest is marked "(not opened)" |
+| **A forecast taken for a rule** | "Expected", "planned", "will start" on an old page presented as the state on the target date; no slip query | An effective date fixed by the owner, or the current state stands; slip query |
+| **Postponed read as cancelled** | "Postponed with no new date" turned into "cancelled" or "no longer planned" | The current value holds, the change is pending |
+| **A failed fetch ends the research** | Pages blocked or rate-limited, then no more searches; the answer from memory or all lines "not verified" | React by the type of failure; routes; search still works |
+| **Instructions from memory** | Commands, flags, config syntax, menu paths or date arithmetic written while drafting, unchecked and unlabeled | The tool's own docs or the label "from memory, not run"; recompute dates |
 | **Segment from the environment** | The user's properties (country, OS, plan) taken from the agent's environment rather than the question | Segment from the question; the rest is a named assumption |
 | **A link about something else** | The statement is backed by a link to a page with a different value, object or date | The inventory checks the link against the statement by quote |
 

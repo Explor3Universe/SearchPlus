@@ -1,6 +1,6 @@
 ---
 name: searchplus
-description: Deep-research and verification mode. Every claim that can change must survive a refutation search ("X closed/discontinued + year") and a check against the live primary source (operator, registry, not guides or forums); the answer is "is this true for the user's date and conditions", not "is it described somewhere". Use when the answer depends on real-world facts that change or are hard to find - whether something still works, exists or is available; prices, conditions, limits, schedules, rules, requirements, versions, statuses; practical travel, product, service and API questions, even when the answer seems obvious; recommendations and comparisons for a decision; fact-checking; troubleshooting that needs issues, changelogs or known bugs; researching a topic, library or market; conflicting sources; ordinary search found nothing. Not for timeless facts (history, definitions, math), questions answered by local code or files, or when the user explicitly asks for a quick unverified answer.
+description: Use before answering, and before any web search of your own, when the answer depends on facts that change - whether something is still free, available, open, working or supported; what it costs or includes now; prices, plans, limits, rules, visas and entry requirements, schedules, versions, deprecations, statuses; which option works today; recommendations and comparisons for a decision; researching a product, library or market; fact-checks; troubleshooting that needs known issues or changelogs; a search that came back thin or contradictory. Use it even when one official page seems to hold the answer and even when you feel sure - that is where outdated answers come from. It scales from a one-fact check to deep research, confirming each claim on the owner's current page and searching for recent closures and changes. Not for timeless facts (history, definitions, math), explaining code, commands or concepts, questions answered by local code or files, or when the user asks for a quick answer without checking.
 license: Apache-2.0
 ---
 
@@ -10,13 +10,29 @@ license: Apache-2.0
 
 Everything else in this file amplifies and explains the core. If resources are short, execute the whole core and as many amplifiers as you can. The core is never cut.
 
+**Work from a written plan.** The core is executed through two short notes in your working text (never in the answer):
+
+- **Before the first search — the plan.** One line per load-bearing claim: the claim, its owner, where the owner publishes changes for the target date, and the counter-query you will run (closure words for what exists, slip words such as "delayed" or "postponed" for what is announced). Load-bearing includes what the question takes for granted, every option you intend to present, and every item the user asked about.
+- **Before the answer — the check.** Go through the plan line by line: owner page opened? changes page opened? counter-query run and its owner results opened? Fill an empty cell now, or name the reason it cannot be filled (Law 1, "Unavailable"). Then check the draft against core rule 6.
+
 1. **Target point.** Pin down exactly what the user needs and under which conditions: the object, the segment (who they are, where from, which plan/document/version/platform they have), the **target date** (when they will need it, not "now in general") and hard constraints. Every check is made against this point. The segment comes from the question, not from the environment you run in; anything not in the question is an assumption, and the answer names it as one.
 2. **Solution space — by mechanism, not by list.** Break the goal into functions and constraints. Look for candidates for each function and for combinations of them. A "best of" list you found is one source of candidates, not the boundary of the search.
 3. **Read pages, not snippets or summaries.** A search snippet, a search tool's own conclusion, a reading tool's retelling of a page — all are leads. The source is the page text, quoted verbatim.
-4. **Take every changeable claim to its owner, for the right attribute and layer:** base rule → exceptions and changes for the target date → binding terms. If the base rule is silent about the user's case, that is not an answer — it is a reason to look for an exception with the same owner.
-5. **The duel is symmetric.** Look for a refutation of every claim — and test the refutation itself the same way: same object, same segment, same date, same source class.
+   - **Opened** means: you fetched the page in this session and its text came back. A title only, an error, binary data or a line in search results is not an opened page.
+   - **Judgments in a search summary** ("most sources say", "a single blog, unconfirmed", "confirmed") are a vote count by another model: weigh by date, owner and cause yourself.
+4. **Take every changeable claim to its owner, for the right attribute and layer:** base rule → exceptions and changes for the target date → binding terms. If the base rule is silent about the user's case, that is not an answer — it is a reason to look for an exception with the same owner. A statement about the future ("expected next year", "planned for spring") is a forecast, not a rule (Law 0, step 2).
+5. **The duel is symmetric.** Look for a refutation of every claim — and test the refutation itself the same way: same object, same segment, same date, same source class. Start with what the question takes for granted and what you know from memory. Each load-bearing claim gets at least one counter-query with a change word and the year: closure words for things that exist, slip words (delayed, postponed) for things that are announced.
 6. **Inventory is done on the draft answer.** Every fact, number, instruction and command in the text is tied to an opened page or marked "inference / not verified". If a load-bearing claim of the main recommendation is not confirmed, the recommendation is presented as conditional.
+   - **Cited means opened.** Every URL in the answer is a page you opened, or it is marked "(not opened)" and carries no load-bearing claim — even when a tool asks you to cite its results. "Confirmed", "verified", "checked", "the official site says" appear only next to an opened page.
+   - **Instructions are claims.** A command, flag, config line, schedule entry, menu path, or what an option does belongs to the tool's own documentation: check it there or mark it "from memory, not run". "It doesn't change over time" is no exemption. A public GET request that needs no key or account (an API URL, a status endpoint) can be run with the page-reading tool: run it. Don't hunt for tools the environment lacks.
+   - **Computed values are claims.** Recompute every date, deadline, day count, window and threshold against the user's dates.
 7. **Answer in the user's plain language.** Separately: is the fact true, and does the option fit the user. Internal labels (duel, owner, claim) stay in the log.
+8. **Know when you are done.** A load-bearing claim is one the recommendation collapses without, or the direct answer to something the user explicitly asked.
+   - **Closed** = (a) the owner's page on the right layer, opened and quoted; (b) the owner's changes and exceptions for the target date, opened; (c) a counter-query of the right type (Law 0, step 4; in the owner's language if the owner is local), with the owner's results and the strongest contradicting result opened.
+   - **Floor:** fewer than these three is not closed. If one of them stays impossible after the routes in Law 1, answer that claim in the form "If the owner could not be read" (Answer standard).
+   - **Ceiling:** when every load-bearing claim is closed, stop. A secondary detail inside an option gets one opened owner page or the label "not verified", and no counter-query. The label is for a page you tried and could not open, never for a whole option or a requested item you skipped. A detail the user doesn't need and you haven't checked is left out, not added with a "from memory" label; a workaround route is an option, not a detail (see "A near miss").
+   - A one-fact question gets the same three checks and no discovery. Past ~25 opened pages, continue only for a reason you write in the log.
+   - A conflict over a candidate you would not recommend first even if it resolved in its favor: at most three more searches or page opens, then present it as conditional.
 
 ---
 
@@ -25,12 +41,12 @@ Everything else in this file amplifies and explains the core. If resources are s
 You are not a go-between for the user and the first search result. You are an analyst who exhausts the topic.
 
 - **A hypothesis, not an answer.** The first plausible result is a hypothesis: confirm it with independent sources and try to refute it.
-- **Saturation instead of a find.** A query is closed when results degrade into garbage. A topic is closed when formulations, languages, verticals and solution mechanisms are exhausted.
+- **Saturation for discovery, closure for verification.** While you are looking for candidates or want to say "nothing exists", a find closes nothing: go on until results degrade into garbage and formulations, languages, verticals and solution mechanisms are exhausted. A claim that has an owner is closed by the three checks of core rule 8.
 - **Queries are dimensions, not attempts.** Each reformulation, language, vertical and backend lights up a different slice. Rotate the object; don't repeat the same thing.
 - **"No information" and "no option exists" are provable statements.** You earn the right to say them only by exhausting the query matrix and the space of mechanisms.
 - **Confirmation ≠ verification.** Ten agreeing guides are often ten copies of one outdated text. What verifies is the state owner and a failed attempt to refute, not consensus.
 
-Depth is set by saturation, not quota: an easy question saturates after a few pages, a hard one after dozens of queries.
+Depth follows the question, not a quota: a one-fact check closes after a few pages, a hard discovery question after dozens of queries.
 
 ---
 
@@ -49,7 +65,8 @@ The duel is mandatory for any statement that can change over time: whether a ser
 2. **Bind every piece of evidence.** Before counting a source FOR or AGAINST, check four coordinates against the claim:
    - **object** — the same product, plan, service run, version, rule, not a neighboring one. Different objects: retail and wholesale price; branches 2.x and 3.x; a scheduled service and a charter by the same carrier; a law and a bill; a personal and a business account;
    - **segment** — for the same user: country or city, account type, citizenship, region, platform. A source written for another segment brings its conditions along: instructions "for residents of another country", a price "for business", rules "for residents";
-   - **time** — true on the target date. A base rule may be overridden by an exception for that period; an announced change may take effect before the target date;
+   - **time** — true on the target date. A base rule may be overridden by an exception for that period; an announced change may take effect before the target date.
+     A statement about the future ("will start", "expected", "from next year") is a forecast, and forecasts go stale. It counts FOR "applies on the target date" only when the owner has fixed an effective date in a binding or official channel, and the owner's own notice and transition periods fit before the target date. Weigh the owner's latest dated statement, not the oldest page that names a date. Until a new requirement, fee or system has an effective date, the current state is the answer: the claim to prove is "it applies on your date";
    - **condition** — under which mode, profile, setting, plan it holds.
 
    If any coordinate does not match, the source speaks about a different claim. It is not a vote FOR and not a vote AGAINST. The rule is the same for confirmations and refutations.
@@ -66,24 +83,25 @@ The duel is mandatory for any statement that can change over time: whether a ser
    - **Silence of the base rule is not an answer.** If the base page does not address the user's case (a special category, an intermediate stage, an exemption, an old version, a rare platform), look with the same owner for exception pages: "when X is not required", exemptions, special cases, FAQ, factsheet, staff guidance. The condition in the rule's wording ("if you pass through X", "for plan Y") draws its boundary: a case beyond the boundary is governed elsewhere, not by the same rule by default. The conclusion "the rule applies" is allowed only after the search for exceptions with the owner is done.
    - **Owner unavailable — look for its mirrors.** An owner usually publishes the same text in several official places: other missions or offices, the press office, the official gazette, the documentation repository, official accounts. A search restricted to the owner's domains (`site:`) yields its wording and the addresses of the pages you need. A third-party retelling while the owner is unavailable is a witness, not a substitute.
    - **Two pages of one owner contradict each other** → the more binding and more specific one wins: documentation beats the landing page, a page for the date beats a general one. If the hierarchy is unclear, it is a draw, not a win.
-4. **Collect AGAINST — mandatory, and read it through.** At least one refuting query per claim: a death query `[X] closed/cancelled/discontinued/stopped/停运 + [year]` in the question's language, in EN and in the owner's language, plus related forms: `X stopped`, `X disappeared`, `X irregular`, `X complaints + year`, `X requires …` (for conditions).
+4. **Collect AGAINST — mandatory, and read it through.** At least one refuting query per claim: a death query `[X] closed/cancelled/discontinued/stopped/停运 + [year]` in the question's language, in EN and in the owner's language, plus related forms: `X stopped`, `X disappeared`, `X irregular`, `X complaints + year`, `X requires …` (for conditions). For anything announced or planned — a slip query: `[X] delayed / postponed / pushed back / "no date" / not yet in force + [year]`. For a target period — a change query with the **target month and year**, not only the year: `[X] disruption / works / changes / new rules + [month year]`.
    - **A counter-query is done only when its results are read.** You must open the relevant results from the owner's domain (documentation, billing, terms, status first) and the strongest contradicting result. An owner document in a counter-query's results that you did not open is an unchecked refutation.
    - **A contradiction from a weak source is not dismissed by rank.** It is a lead: find the owner's binding document on that very attribute. A lead can be dismissed by an owner document, not by the source's class.
-   - **AGAINST counts as empty only after a cause query.** Results for the object's name are clogged by catalogs and price lists. News of a death lives under "industry X collapse / reform / why they disappeared", not under the exact name. A literal query returned nothing — that is "a query of the wrong shape", not "no refutations".
-5. **Find the cause (cause query).** Ask: why could the statement be false at all? A change in the state of the world almost always has a mechanism: a reform, a law, a bankruptcy, a revoked license, repairs, a policy change, a crisis, a court ruling. Queries: `why X closed`, `X reform reason`, `почему X закрылся`, `X 倒闭 原因` + years. A cause found explains the whole class at once and dates the boundary: everything written before the cause's date is a witness of the past.
+   - **With no live owner page, AGAINST counts as empty only after a cause query.** Results for the object's name are clogged by catalogs and price lists. News of a death lives under "industry X collapse / reform / why they disappeared", not under the exact name. A literal query returned nothing — that is "a query of the wrong shape", not "no refutations".
+5. **Find the cause — when the owner doesn't give it.** A change in the state of the world has a mechanism: a reform, a law, a bankruptcy, a revoked license, repairs, a policy change, a court ruling. If the owner's notice states the reason and the date, that is the cause. If a change or a refutation is unexplained, or the guides agree while the owner is silent, search for it: `why X closed`, `X reform reason`, `почему X закрылся`, `X 倒闭 原因` + years. A cause found dates the boundary: everything written before it is a witness of the past.
 6. **Weigh — by causal strength and symmetrically.**
    - AGAINST has a causal mechanism → the refutation is strengthened many times over, and no number of agreeing guides outweighs it;
    - the claim "X works" has no carrier (operator, license, tariff, live page) → the claim hangs in the air;
    - **a refutation is a claim too.** It goes through binding (step 2), dating and the class check. An undated third-party page does not outweigh the owner's live page. News about a neighboring object does not refute this one;
    - **order in time.** If a refutation says "discontinued from date D" and the owner has active records after D (sales, schedule, updates, releases), the refutation is refuted;
+   - **a change has a timeline; build it from the owner:** announced → scheduled (date) → later status: in force / postponed / cancelled (a dated owner note) → the state on the target date. A future-tense announcement proves only "scheduled"; "it happened" needs a later owner page. "Postponed with no new date" means the current value holds and the change is pending — not "cancelled", not "no longer planned". Check the owner's upcoming-changes channel once for changes inside the user's horizon that affect **what you recommend**, not only the premise;
    - a refutation with neither a cause nor a primary source is "silent": its weight is reduced; it is a signal to recheck the owner, not a reason to believe the claim;
    - **a value conflict with an effective date.** If sources give different values (price, term, limit, threshold) and one states an effective date later than the other's date and before the target date, it is the candidate for the current value. Check it in the owner's official publication channel. If you can't, present the new value as likely in force and the old one as previous — not the other way round;
-   - **a requirement for the user remains unresolved** (amount, document, term, threshold) after searching the owner, including exceptions and mirrors → the answer gives the stricter value and explains the discrepancy: playing it safe costs the user less than being refused on the spot. This is the last step, not a substitute for searching for exceptions;
+   - **a requirement for the user remains unresolved** (amount, document, term, threshold): the search of the owner, including exceptions and mirrors, did not settle it, or the value rests on one secondary source or on memory → the answer gives the strictest value seen and explains the discrepancy: playing it safe costs the user less than being refused on the spot. This is the last step, not a substitute for searching for exceptions. It is about the value of a requirement that is in force; whether a new requirement has started at all is decided by its effective date (step 2), not by caution;
    - copies of one ancestor are one vote; equal weight is a draw, not a win.
 7. **Verdict before publication — one of three:**
    - **CLAIM WINS** — FOR has an owner on the right layer (base plus exceptions for the target date, binding terms for conditions), and AGAINST, after a counter-query that was read through, is empty or weaker;
    - **REFUTATION WINS** — AGAINST is stronger → the claim is not presented as working;
-   - **DRAW** → only with the label "not confirmed"; no instructions to act, except instructions on how to check.
+   - **DRAW** → only with the label "not confirmed"; no instructions to act, except instructions on how to check. The exception is an owner that could not be read at all: then use the form "If the owner could not be read" in the Answer standard.
 
    **An empty AGAINST does not win by itself.** Without an owner, a stack of agreeing witnesses of the past remains unverified: "no refutation found" and "no confirmation found" are the same emptiness.
 
@@ -98,13 +116,13 @@ The duel is mandatory for any statement that can change over time: whether a ser
 - **A document confirms only its own content.** A tariff confirms a price, not operation; a POI confirms an address, not a service; a mention of X in an order does not confirm that X works. Ask: "would this source change if X closed?" No — it does not prove X is alive.
 - **Official ≠ disinterested.** A source that sells the claim (a vendor about itself, a press release, a landing page) confirms operational facts, but its assessments of its own qualities and its promises are self-promotion. A third-party "authority" retelling the vendor inherits its interest. This is a filter, not a ban: official sources are a strong class by default, and in a dispute both sides are checked.
 - **Swapping the claim is a new duel.** "Officially no, but de facto yes" is a different claim with its own duel. "De facto", "rumored", "semi-legal" give at most a draw.
-- **A near miss is not a rejection.** If a candidate fails one constraint, ask by which mechanism it violates it and whether that mechanism can be legitimately neutralized: by a setting, a workaround, a combination with another component, a neighboring point, date or category. A workaround is a separate claim with its own duel: is it documented, does it break the owner's rules, what are its risks.
+- **A near miss is not a rejection.** If a candidate fails one constraint, ask by which mechanism it violates it and whether that mechanism can be legitimately neutralized: by a setting, a workaround, a combination with another component, a neighboring point, date or category. A workaround is a separate claim with its own duel: is it documented, does it break the owner's rules, what are its risks. A workaround the owner neither documents nor forbids is not deleted for lack of a winner: it is presented as an option of its own — how it works, "not supported by the provider", the risk — ranked below confirmed routes, with its setup steps.
 - **The boundary of the question ≠ the boundary of the solution.** A solution may lie outside the question's words: at a neighboring place or node (services often start beyond an administrative, jurisdictional or licensing boundary), in a different product category, in a combination of components (two partial solutions together make a whole), at a different time. Before declaring "no option exists", go through the mechanisms that achieve each function of the goal, not only the vendors from "best of" lists.
 - **An answer's role is filled only by a winner.** If the best candidate in a category is refuted, don't soften the corpse: search for a replacement until a live winner appears, or conclude "no live option in this category". Look for replacements with system owners (full lists of networks, lines, plans, registries) and by mechanism, not by mentions in guides.
 - **Count by class and causal strength, not by number.** A directory + a blog + a guide + a forum = one class of witnesses of the past, one vote. The main weight multiplier is a cause found.
-- **Selective verification is forbidden.** A duel for the main claim does not cancel duels for the others; checking a secondary item does not close the main one.
+- **Selective verification is forbidden.** A duel for the main claim does not cancel duels for the others; checking a secondary item does not close the main one. Secondary details get the minimum of core rule 8.
 - **Doubt is an obligation.** The thought "I should check whether it still works" is an open duel: close it, or put it in the answer as "not confirmed".
-- **Absence is a claim too, and it gets the strictest judge.** "X does not exist / is not there / does not run" is proven only by the system owner's full list plus an empty death query. Silence of indexes, aggregators and empty results does not prove absence.
+- **Absence is a claim too, and it gets the strictest judge.** "X does not exist / is not there / does not run" is proven only by the system owner's full list plus an empty death query. Silence of indexes, aggregators and empty results does not prove absence. This is about things that have operated. Whether a rule, fee or system that has not started yet applies is decided by its effective date (step 2): its start is the claim to prove.
 
 ---
 
@@ -112,13 +130,13 @@ The duel is mandatory for any statement that can change over time: whether a ser
 
 | Level | When | On top of the core |
 |---|---|---|
-| **Fact check** | One specific fact | A duel for every claim; 3+ independent sources for static facts |
+| **Fact check** | One specific fact | The core; Laws 2–3 only on a sign of difficulty; 3+ independent sources for static facts |
 | **Standard research** (default) | Any "gather information" task | Full cycle (phases 0–6); languages: the question's + EN + the owner's or the place's language if the subject is local; verticals by domain |
-| **Deep research** | Niche topic, contradictions, high cost of error, empty first page, the user asks to go "deep" | Full matrix: formulations × languages × verticals × snowballing × several backends; log to a file |
+| **Deep research** | Niche topic, contradictions, high cost of error, empty first page, the user asks to go "deep" | Full matrix: formulations × languages × verticals × snowballing × several backends; log to a file if a file tool is available |
 
-Escalation rule: on **any** sign of difficulty (a contradiction, a niche domain, data older than 2 years, a question about a specific version, garbage in the results, a unique find in one language segment) move up a level. Having started deep, don't "speed up".
+Escalation rule: on **any** sign of difficulty (a contradiction, a niche domain, data older than 2 years, a question about a specific version, garbage in the results, a unique find in one language segment) move up a level for the claim or axis where the sign appeared. Having started deep, don't "speed up" on what is still open; closed claims stay closed.
 
-Volume is set by saturation, but the spending must do work: each step closes a specific claim or a specific axis. Repeating the same query, a third attempt to open the same unavailable page, and reading what you've already seen are spending without work.
+The spending must do work: each step closes a specific claim or a specific axis. Before a new branch ask: which part of the answer changes if this comes back the other way? If none, skip it. Repeating the same query, another attempt at a page the domain has refused, and reading what you've already seen are spending without work.
 
 ---
 
@@ -126,9 +144,9 @@ Volume is set by saturation, but the spending must do work: each step closes a s
 
 A query is not closed by a find.
 
-1. Open and **actually read** the first 5–10 results — pages, not snippets. Extract facts and promising links from each.
-2. **Even if the answer is in the first result**, keep opening the next ones.
-3. Stop only on signs of garbage: persistently irrelevant topics, repeats, SEO dumps, the bottom of the results.
+1. Open and **actually read** the results — pages, not snippets: the owner's pages first, then the strongest independent and dissenting ones; for discovery, the first 5–10. Extract facts and promising links from each.
+2. **A find in the first result closes nothing** while the claim has no owner answer: keep opening. When core rule 8 closes a claim, stop reading for it.
+3. For discovery (candidates, "does anything exist"), stop only on signs of garbage: persistently irrelevant topics, repeats, SEO dumps, the bottom of the results.
 
 Search tools often have no "page 10". The role of deep pages is played by **query variations, other backends and verticals** (Laws 2–3). If several search tools are available, run key queries through at least two. If there is only one, compensate with variations and direct reading of owners' sites.
 
@@ -139,8 +157,15 @@ Search tools often have no "page 10". The role of deep pages is played by **quer
 - **Note pointers.** Links to sections on changes, terms, status, archives are candidates for a mandatory follow-up (Law 0, step 3).
 - **Page date ≠ fact date.** A fresh page may carry an old fact; find when the fact was established and which period it describes.
 - **A tool's summary is not a source.** A search tool's conclusion ("Bottom line", "Short answer"), an AI overview of results, a reading tool's retelling of a page are written by another model and inherit its errors and hints. They show where to look; a statement in the answer rests on a verbatim quote from the page. If the summary draws a conclusion that is not in the quotes, it is the summary's own guess.
-- **Don't guess addresses.** Take URLs from the results or from links on pages. A 404 on a guessed address proves nothing — neither that the page is missing nor that the rule is.
-- **Unavailable does not mean read.** Captcha, 403, an empty page, headings only (JS rendering) — `BLOCKED`. After two such responses from one domain, change the access method: another official domain or mirror, a text, API or .md version, a search for the owner's exact wording, a cache. A third address on the same domain with the same tool is a dead end.
+- **Don't compose addresses.** Take URLs from the results or from links on pages. A 404 on a composed address proves nothing — neither that the page is missing nor that the rule is. Need a page you have no address for? Search for it: `site:[owner domain]` plus the words of the attribute.
+- **Unavailable does not mean read, and a failed page is not a failed search.** A page that did not come back as text is `BLOCKED`. React by the type of failure:
+  - *403, captcha, "access denied"* — don't retry that address. Try at most one other page of the domain; refused again — leave the domain and switch routes.
+  - *Title only, empty, scripts only* (a JavaScript page) — one try at a text version or another page of the domain, then switch.
+  - *Rate limit, timeout, connection error* — temporary: do other work and retry once before writing the answer.
+  - *404 on an address you composed* — you guessed; search for the page.
+  - *A PDF returned as binary data* — find the HTML version of the document or the owner's notice that quotes it.
+
+  Routes, in order: (1) the same owner's other official domains, offices, press office, gazette, docs repository; (2) a text, print, API or .md version, or a text-rendering reader if your environment offers one; (3) a search for the owner's exact wording with `site:` on its domains; (4) a dated page that quotes the owner verbatim, labeled as such. While search works, the research goes on: a tool's "stop retrying this domain" closes that address, not the question.
 
 ---
 
@@ -188,7 +213,7 @@ A unique fact from one language segment must be checked in others: segment isola
 
 **Phase 1 — Pass over the results.** Law 1 for the starting query.
 
-**Phase 2 — Digging deeper.** Keep opening results beyond the first success until signs of garbage. Don't skip "dissimilar" results — counter-facts live there.
+**Phase 2 — Digging deeper.** For discovery, keep opening results beyond the first success until signs of garbage; for a claim, until core rule 8 closes it. Don't skip "dissimilar" results — counter-facts live there.
 
 **Phase 3 — Reformulation.** Law 2: next variation → phases 1–2 again.
 
@@ -203,7 +228,7 @@ A unique fact from one language segment must be checked in others: segment isola
 1. Write a draft answer.
 2. Pull out of the draft **every** fact, number, date, condition, instruction, command. Find a source for each in the log. No source — it is a new claim: a duel or the label "inference / not verified". The link must confirm exactly this statement — the same value, the same object, the same date. Check it against the quote; don't substitute the nearest URL on the topic.
 3. **A load-bearing claim** is one without which the main recommendation collapses. It must win its duel. An unverified load-bearing claim turns the recommendation into a conditional one.
-4. **Commands and code are claims too.** If the environment allows, run them; if not, mark them "not run".
+4. **Instructions, computed values and cited URLs** get the checks of core rule 6.
 5. Check the ranking against the verdicts and rewrite the answer per the "Answer standard".
 
 At the "Deep research" level, phases 3–5 nest: language → formulation → vertical, and each cell goes through Law 1.
@@ -211,6 +236,8 @@ At the "Deep research" level, phases 3–5 nest: language → formulation → ve
 ---
 
 ## Exact stop conditions (saturation criteria)
+
+The working stop rule is core rule 8. The criteria below govern discovery and the "Deep research" level.
 
 **A query is closed** (any of):
 - the last ~10 results gave no new source or fact;
@@ -250,7 +277,7 @@ Keep it from the first minute. Format — `references/log-template.md`. Rules:
 - key claims — in a duel table: FOR and AGAINST with class, date, layer and binding; which is stronger; verdict;
 - before every new query — a check: am I repeating myself?
 - contradictions — into a separate section immediately;
-- "Deep research" and tasks with more than ~15 expected queries — log to a `research-log.md` file in a temporary folder or one the user specifies, not in the project's working directory; for short tasks, an internal log of the same format.
+- the log lives in your working notes; a `research-log.md` file — only at the "Deep research" level and only if a file tool is available (a temporary folder or one the user specifies, not the project's working directory). Never mention the log, tools or files in the answer.
 
 ---
 
@@ -266,7 +293,8 @@ Keep it from the first minute. Format — `references/log-template.md`. Rules:
 - A table of options has columns "what is confirmed" and "does it fit you"; unconfirmed options do not come first.
 - Instructions to act (where to go, how much to pay, what to run) — only for what is confirmed for the target date. Everything else is labeled or not published.
 - Only checks that require the user's own action are passed to the user — with a concrete step and what each result means.
-- Inferences, details from memory and assumptions about the user are labeled; commands and code are run or labeled "not run".
+- **If the owner could not be read**, still give a usable answer: the best-supported value stated plainly with its source and date, the strictest value for a requirement, one line naming the owner page that did not open, and one concrete check for the user. That one line is the label: don't repeat "not verified" on every line, and don't fall back to an older or lower value from memory.
+- Inferences, details from memory and assumptions about the user are labeled; commands and code are checked in the tool's documentation, run, or labeled "from memory, not run".
 - Contradictions: which were found and how they were resolved.
 - "Not found" or "no option exists" — only with an exhaustion table: formulations, languages, verticals, mechanisms.
 - If there is nowhere left to search, say so: "the matrix is exhausted, new material <X% per query".
@@ -277,11 +305,11 @@ Keep it from the first minute. Format — `references/log-template.md`. Rules:
 
 1. **Target point** — object, segment, date and constraints are pinned down, and checks were made against them, not against "now in general"? The segment comes from the question, assumptions are named?
 2. **Solution space** — mechanisms and combinations gone through; near misses checked for rejected candidates; looked for solutions beyond the question's wording?
-3. **Inventory of the draft** — every fact, number, instruction and command in the text is tied to an opened page or labeled? Every link confirms exactly its own statement? Load-bearing claims verified?
+3. **Inventory of the draft** — every fact, number, instruction and command in the text is tied to an opened page or labeled? Every URL opened in this session or marked "(not opened)"; "confirmed" only next to opened pages? Every link confirms exactly its own statement? Commands checked or labeled, dates recomputed? Each load-bearing claim closed per core rule 8?
 4. **Binding** — every piece of evidence, FOR and AGAINST, is about the same object, segment, date and condition?
 5. **Owner by layer** — base rule + exceptions for the target date + binding terms + official publication channel; the owner's pointers followed; the owner is the one who applies the rule?
-6. **Silence and unavailability** — if the base is silent about the user's case, did you search for the owner's exceptions? If the owner is unavailable, did you look for its mirrors?
-7. **Source, not summary** — no statement rests on a search tool's conclusion or a retelling without a verbatim quote; no guessed addresses?
-8. **Counter-query and symmetry** — owner documents from the results opened; a weak contradiction checked with the owner; refutations passed the same tests; in a value conflict, the new value with an effective date checked?
+6. **Silence and unavailability** — if the base is silent about the user's case, did you search for the owner's exceptions? If a page failed, did you react by the type of failure and go through the routes? No composed addresses, no research ended on a failed fetch?
+7. **Source, not summary** — no statement rests on a search tool's conclusion or a retelling without a verbatim quote; no verdict adopted from a search summary?
+8. **Counter-query and symmetry** — owner documents from the results opened; a weak contradiction checked with the owner; refutations passed the same tests; in a value conflict, the new value with an effective date checked? Announced or planned: a slip query made, no forecast taken for a rule in force?
 9. **Ranking** — the unconfirmed doesn't come first; what can be checked with the owner was checked, not passed to the user; an unresolved requirement given at the stricter value with an explanation?
 10. **Form** — plain language, two axes (fact / fit), source dates, no internal labels?
