@@ -252,11 +252,7 @@ gemini extensions install https://github.com/Explor3Universe/SearchPlus
 
 ### Інші агенти
 
-[skills CLI](https://github.com/vercel-labs/skills) встановлює SearchPlus в OpenCode, Amp, Codex, Gemini CLI, Claude Code та інші агенти, які читають відкритий формат Agent Skills:
-
-```bash
-npx skills add Explor3Universe/SearchPlus
-```
+[skills CLI](https://github.com/vercel-labs/skills) встановлює SearchPlus в OpenCode, Amp, Codex, Gemini CLI, Claude Code та інші агенти, які читають відкритий формат Agent Skills. Команда встановлення — на [сторінці SearchPlus на skills.sh](https://www.skills.sh/explor3universe/searchplus/searchplus).
 
 Або скопіюйте теку `skills/searchplus/` до каталогу скілів агента вручну.
 

@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-05
+
+### Added
+
+- Benchmark results in `benchmark/`: a blind benchmark of SearchPlus 1.1.1 (7 models at two effort levels, 9 questions, 252 graded answers without and with the skill), with the report and per-answer data; the charts are served from the project's GitHub Pages site.
+
 ### Changed
 
 - The skill's `description` now says when to load it: before answering and before any web search of your own, even for a single fact on one official page.
@@ -17,10 +23,11 @@ All notable changes to this project are documented in this file. The format foll
 - A workaround the provider neither documents nor forbids is presented as an option of its own, with its risk, below confirmed routes, instead of being dropped.
 - The strictest-value rule now also covers a requirement value known only from memory or from one secondary source. The absence rule is scoped to things that have operated; whether something announced applies is decided by its effective date.
 - The cause query is run when the owner does not explain a change; the research log goes to a file only when a file tool is available.
+- README: for other agents, the install command is now on the SearchPlus page at skills.sh.
 
 ### Removed
 
-- The `evals/` suite. The benchmark is now kept private; only its results will be published.
+- The `evals/` suite. The benchmark is now kept private; its results are published in `benchmark/`.
 
 ## [1.1.1] — 2026-11-19
 
@@ -39,7 +46,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - A portable `plugin.json` (Agent Plugins format), read by Codex and Antigravity.
 - `gemini-extension.json`: SearchPlus installs as a Gemini CLI extension.
-- README: install instructions for Codex, Gemini CLI and other agents via `npx skills`.
+- README: install instructions for Codex, Gemini CLI and other agents via the skills CLI.
 - README in Ukrainian and Hebrew.
 
 ## [1.0.0] — 2026-11-19
@@ -59,6 +66,8 @@ First release.
 - README in English and Russian.
 - License: Apache-2.0.
 
+[Unreleased]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Explor3Universe/SearchPlus/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Explor3Universe/SearchPlus/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Explor3Universe/SearchPlus/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Explor3Universe/SearchPlus/releases/tag/v1.0.0
