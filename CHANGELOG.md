@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.2] — 2026-12-10
+
+### Changed
+
+- The benchmark charts in `benchmark/README.md` are links to the project's GitHub Pages site instead of embedded images, so the plugin carries no pictures besides its icon.
+- README, other agents: copy the skill folder by hand; skills.sh is linked as a listing.
+
 ## [1.2.1] — 2026-12-05
 
 ### Fixed
@@ -72,7 +79,8 @@ First release.
 - README in English and Russian.
 - License: Apache-2.0.
 
-[Unreleased]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Explor3Universe/SearchPlus/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Explor3Universe/SearchPlus/compare/v1.1.0...v1.1.1

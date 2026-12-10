@@ -4,7 +4,7 @@
 
 Run on 25 November 2026 with SearchPlus 1.1.1. Seven models at two reasoning-effort levels (14 configurations) answered the same 9 research questions twice: once without the skill and once with the skill switched on. Two blind judges graded all 252 answers.
 
-![Key figures](https://explor3universe.github.io/SearchPlus/img/summary.png)
+Chart: [Key figures](https://explor3universe.github.io/SearchPlus/img/summary.png)
 
 ## Results
 
@@ -23,7 +23,7 @@ Run on 25 November 2026 with SearchPlus 1.1.1. Seven models at two reasoning-eff
 - 77 answers reached full marks only with the skill, and none only without it.
 - Every one of the 14 configurations scored higher on average with the skill. Its smallest gain was +0.44, its largest +1.44.
 
-![Every answer](https://explor3universe.github.io/SearchPlus/img/every-answer.png)
+Chart: [Every answer](https://explor3universe.github.io/SearchPlus/img/every-answer.png)
 
 ### By configuration
 
@@ -47,7 +47,7 @@ Run on 25 November 2026 with SearchPlus 1.1.1. Seven models at two reasoning-eff
 
 Strong models already solve almost everything without the skill. With it, they also verify the answer at the primary source: Fable and Opus went from 12 to 68 answers with full marks out of 72. Weaker models gain in both: Sonnet and Haiku went from 36 to 49 solved out of 54.
 
-![By configuration](https://explor3universe.github.io/SearchPlus/img/by-configuration.png)
+Chart: [By configuration](https://explor3universe.github.io/SearchPlus/img/by-configuration.png)
 
 ### What changes in the model's behaviour
 
@@ -61,7 +61,7 @@ Means over 126 answers per arm:
 | Caught the question's trap | 88% | 98% |
 | Tokens per answer | 162k | 1,089k |
 
-![Behaviour](https://explor3universe.github.io/SearchPlus/img/behaviour.png)
+Chart: [Behaviour](https://explor3universe.github.io/SearchPlus/img/behaviour.png)
 
 The judges also scored six quality criteria on a 0–3 scale:
 
@@ -78,7 +78,7 @@ Clarity is the one criterion that went down: answers with the skill are longer a
 
 ### By question
 
-![By question](https://explor3universe.github.io/SearchPlus/img/by-question.png)
+Chart: [By question](https://explor3universe.github.io/SearchPlus/img/by-question.png)
 
 ### Does the skill switch on by itself
 
