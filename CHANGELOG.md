@@ -4,11 +4,17 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.4] — 2026-12-10
+
+### Changed
+
+- README, other agents: the skill folder is copied by hand; the link to the skills.sh listing is removed.
+
 ## [1.2.3] — 2026-12-10
 
 ### Changed
 
-- The plugin icon moved from `assets/icon.png` to `.claude-plugin/icon.png`, where the plugin directory reads it from. The image is unchanged; the Claude Code, Cursor and portable manifests point to the new path.
+- The plugin icon moved into the manifest folder, where the plugin directory reads it from. The image is unchanged, and the manifests point to the new location.
 
 ## [1.2.2] — 2026-12-10
 
@@ -85,7 +91,8 @@ First release.
 - README in English and Russian.
 - License: Apache-2.0.
 
-[Unreleased]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.3...HEAD
+[Unreleased]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.4...HEAD
+[1.2.4]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.0...v1.2.1

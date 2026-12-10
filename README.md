@@ -250,7 +250,7 @@ gemini extensions install https://github.com/Explor3Universe/SearchPlus
 
 ### Other agents
 
-Copy the `skills/searchplus/` folder into the skills directory of any agent that reads the open Agent Skills format, such as OpenCode or Amp. SearchPlus is also listed on [skills.sh](https://www.skills.sh/explor3universe/searchplus/searchplus).
+Copy the `skills/searchplus/` folder into the skills directory of any agent that reads the open Agent Skills format, such as OpenCode or Amp.
 
 Answer quality has so far been tested only in Claude Code; in the other agents, installation and skill discovery were checked.
 
