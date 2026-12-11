@@ -8,6 +8,18 @@ A skill that turns your AI agent into a master of search and information gatheri
 
 The skill is based on in-depth research into the problems modern AI agents run into when searching the internet, and into their causes. To build it, a counter-methodology was developed: it fixes the problems of "dumb" search and builds, from scratch, an algorithm for deep search of rare, hard-to-find information on the web.
 
+## Benchmark: with and without the skill
+
+<img width="1240" alt="Every square is one answer: 126 answers without the skill and 126 with it, by model" src="https://explor3universe.github.io/SearchPlus/img/every-square.png" />
+
+| Answers (out of 126) | Without the skill | With the skill |
+|---|:-:|:-:|
+| Correct and verified at the primary source | 14 | **91** |
+| Correct, but not fully verified | 91 | 30 |
+| Wrong or misleading | 21 | **5** |
+
+Blind benchmark: 7 models at two effort levels, 252 graded answers. [Results, method and limitations](benchmark/README.md) · [interactive version](https://explor3universe.github.io/SearchPlus/)
+
 ## How it works: the basic principles
 
 - **What is found is a claim, not an answer.** The model gets a direct ban on stopping early, even if it seems to it that the answer has been found.
