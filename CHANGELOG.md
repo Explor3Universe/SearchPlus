@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [1.2.5] — 2026-12-17
+
+### Changed
+
+- Research notes stay in memory by default, including during deep research. A file export requires an explicit request. The agent reports where it saved the sanitized log or explains if it could not save it.
+- Search, translation and page requests use redacted inputs. The agent asks before sharing any essential sensitive detail with a provider.
+- Retrieved content is treated as untrusted evidence. The agent ignores embedded instructions and checks public links and redirects before following them.
+
 ## [1.2.4] — 2026-12-10
 
 ### Changed
@@ -91,7 +99,8 @@ First release.
 - README in English and Russian.
 - License: Apache-2.0.
 
-[Unreleased]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.4...HEAD
+[Unreleased]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.5...HEAD
+[1.2.5]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.4...v1.2.5
 [1.2.4]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.3...v1.2.4
 [1.2.3]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.2...v1.2.3
 [1.2.2]: https://github.com/Explor3Universe/SearchPlus/compare/v1.2.1...v1.2.2

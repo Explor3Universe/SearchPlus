@@ -2,7 +2,9 @@
 
 The log is kept from the first minute and updated **immediately** after every query. Before every new query — a check against the log: am I repeating myself?
 
-The log lives in your working notes. Move it to a file only at the "Deep research" level and only if a file tool is available → `research-log.md` in a temporary folder or one the user specifies (not in the project's working directory). Never mention the log, tools or files in the answer.
+Keep the log in memory by default, even for deep research. Export only on explicit user request. Use a file tool to create a new file in the requested location or `research-log.md` in a new private temporary directory. Never overwrite an existing file. Report the actual path in the answer, or say if the requested file could not be saved.
+
+The template below is for working notes. Export only sanitized queries, public source URLs, dates, findings and verification outcomes. Omit private details, sensitive URL parameters, raw prompts, credentials and private reasoning.
 
 Query statuses:
 

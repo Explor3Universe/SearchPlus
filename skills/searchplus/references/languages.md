@@ -31,7 +31,7 @@ A fact known in one segment may be missing from another. Switching language is n
 
 The first translation of a query is almost always non-terminological: it conveys the meaning but not the words domain natives use.
 
-1. Translate the query (yourself; with an MT tool if available, but check it). Back-translate and compare the meaning.
+1. Translate locally when possible. Remove secrets and private details before using an external translation service. Back-translate and compare the meaning.
 2. Go through Laws 1–2 with the translated query.
 3. From the titles and first paragraphs of the results, write down the **native terminology**: what the concept is called, which calques/abbreviations are used.
 4. Re-query with the native terms.

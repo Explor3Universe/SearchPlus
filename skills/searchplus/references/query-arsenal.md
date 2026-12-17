@@ -20,7 +20,7 @@ The same topic exists in the results in different grammatical forms:
 
 - **Question form:** "how to X", "why Y", "почему Y", "怎么 X".
 - **Symptom form:** a description of the observation without a guess about the cause ("after laptop sleep, docker build hangs on resolving").
-- **Error form:** the exact error text in quotes ("dns probe finished noerr").
+- **Error form:** quote public error codes or sanitized excerpts ("dns probe finished noerr"). Strip private values before searching.
 - **API/command form:** the exact name of a function, flag, event (`--dns-search`, `ENOSPC`, `EPERM`).
 - **Goal form:** what you want in the end ("make container resolve corporate DNS").
 - **Problem form:** "X doesn't work when Y".
