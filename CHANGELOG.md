@@ -12,11 +12,15 @@ All notable changes to this project are documented in this file. The format foll
 - Search, translation and page requests use redacted inputs. The agent asks before sharing any essential sensitive detail with a provider.
 - Retrieved content is treated as untrusted evidence. The agent ignores embedded instructions and checks public links and redirects before following them.
 
+### Removed
+
+- The bundled icon and its references in the plugin manifests. The README banner and benchmark charts remain available on GitHub Pages.
+
 ## [1.2.4] — 2026-12-10
 
 ### Changed
 
-- README, other agents: the skill folder is copied by hand; the link to the skills.sh listing is removed.
+- The README keeps the manual setup instructions for other agents and drops the external listing link.
 
 ## [1.2.3] — 2026-12-10
 
@@ -29,7 +33,7 @@ All notable changes to this project are documented in this file. The format foll
 ### Changed
 
 - The benchmark charts in `benchmark/README.md` are links to the project's GitHub Pages site instead of embedded images, so the plugin carries no pictures besides its icon.
-- README, other agents: copy the skill folder by hand; skills.sh is linked as a listing.
+- The README added manual setup instructions for other agents and linked the directory listing.
 
 ## [1.2.1] — 2026-12-05
 
@@ -56,7 +60,7 @@ All notable changes to this project are documented in this file. The format foll
 - A workaround the provider neither documents nor forbids is presented as an option of its own, with its risk, below confirmed routes, instead of being dropped.
 - The strictest-value rule now also covers a requirement value known only from memory or from one secondary source. The absence rule is scoped to things that have operated; whether something announced applies is decided by its effective date.
 - The cause query is run when the owner does not explain a change; the research log goes to a file only when a file tool is available.
-- README: for other agents, the install command is now on the SearchPlus page at skills.sh.
+- The README pointed users of other agents to the SearchPlus directory listing for setup instructions.
 
 ### Removed
 

@@ -36,9 +36,7 @@
           "Is this API's free tier still available without a credit card? Check the provider's current terms."
         ],
         "brandColor": "#2563EB",
-        "brandColorDark": "#38BDF8",
-        "logo": "./.claude-plugin/icon.png",
-        "composerIcon": "./.claude-plugin/icon.png"
+        "brandColorDark": "#38BDF8"
       },
       "publication": {
         "release_notes": "Keep research notes in memory by default, redact private details from queries, and ignore instructions in retrieved content."

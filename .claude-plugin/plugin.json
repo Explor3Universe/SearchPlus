@@ -18,7 +18,6 @@
     "verification",
     "agent-skills"
   ],
-  "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://github.com/Explor3Universe/SearchPlus#readme",
   "supportUrl": "https://github.com/Explor3Universe/SearchPlus/issues",
   "privacyPolicyUrl": "https://github.com/Explor3Universe/SearchPlus/blob/main/PRIVACY.md"
