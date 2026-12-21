@@ -35,27 +35,9 @@
 
 ## Встановлення
 
-Claude Code:
+[Claude Code](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#claude-code-плагін) · [Codex](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#codex) · [Gemini CLI](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#gemini-cli) · [Інші агенти](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#інші-агенти)
 
-```
-/plugin marketplace add Explor3Universe/SearchPlus
-/plugin install searchplus@searchplus
-```
-
-Codex:
-
-```bash
-codex plugin marketplace add Explor3Universe/SearchPlus
-codex plugin add searchplus@searchplus
-```
-
-Gemini CLI:
-
-```bash
-gemini extensions install https://github.com/Explor3Universe/SearchPlus
-```
-
-Скіл вмикається сам на відповідних запитаннях. Інші способи — у розділі [«Встановлення»](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#встановлення).
+Скіл вмикається сам на відповідних запитаннях.
 
 ## Докладніше
 

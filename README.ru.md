@@ -35,27 +35,9 @@
 
 ## Установка
 
-Claude Code:
+[Claude Code](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#claude-code-плагин) · [Codex](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#codex) · [Gemini CLI](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#gemini-cli) · [Другие агенты](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#другие-агенты)
 
-```
-/plugin marketplace add Explor3Universe/SearchPlus
-/plugin install searchplus@searchplus
-```
-
-Codex:
-
-```bash
-codex plugin marketplace add Explor3Universe/SearchPlus
-codex plugin add searchplus@searchplus
-```
-
-Gemini CLI:
-
-```bash
-gemini extensions install https://github.com/Explor3Universe/SearchPlus
-```
-
-Скилл включается сам на подходящих вопросах. Остальные способы — в разделе [«Установка»](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#установка).
+Скилл включается сам на подходящих вопросах.
 
 ## Подробнее
 

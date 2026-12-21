@@ -33,27 +33,9 @@ Blind benchmark: 7 models at two effort levels, 252 graded answers. [Results, me
 
 ## Installation
 
-Claude Code:
+[Claude Code](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#claude-code-plugin) · [Codex](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#codex) · [Gemini CLI](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#gemini-cli) · [Other agents](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#other-agents)
 
-```
-/plugin marketplace add Explor3Universe/SearchPlus
-/plugin install searchplus@searchplus
-```
-
-Codex:
-
-```bash
-codex plugin marketplace add Explor3Universe/SearchPlus
-codex plugin add searchplus@searchplus
-```
-
-Gemini CLI:
-
-```bash
-gemini extensions install https://github.com/Explor3Universe/SearchPlus
-```
-
-The skill switches on by itself for suitable questions. Other ways to install are in [Installation](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#installation).
+The skill switches on by itself for suitable questions.
 
 ## Read more
 

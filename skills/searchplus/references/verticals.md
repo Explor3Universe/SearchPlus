@@ -10,7 +10,7 @@ Every domain has places where knowledge lives **locally**: issue trackers, docum
 - Official documentation (a primary source — always the priority).
 - **GitHub: issues, PRs, Discussions, SECURITY.md** — often the only place where bugs, regressions and workarounds live.
 - Stack Overflow (English + Russian), MDN.
-- Package registries: npm, PyPI, crates.io, Maven Central — changelogs and version metadata.
+- Package registries for JavaScript, Python, Rust and Java — changelogs and version metadata.
 - HN (news.ycombinator.com), Reddit (r/programming, domain subs), Lobsters, dev.to.
 
 ### Security

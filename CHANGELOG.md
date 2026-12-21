@@ -4,7 +4,8 @@
 
 ### Changed
 
-- Moved the full documentation in all four languages and the public benchmark data to the `gh-pages` branch to reduce the size of the plugin. The skill and its reference files are unchanged.
+- Moved the full documentation in all four languages and the public benchmark data to the `gh-pages` branch to reduce the size of the plugin. The README files now link directly to the setup instructions for each platform.
+- The software reference lists package registries by language.
 
 ## [1.2.5] — 2026-12-17
 

@@ -35,27 +35,9 @@
 
 ## התקנה
 
-התקנה ב-Claude Code:
+[Claude Code](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#תוסף-ל-claude-code) · [Codex](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#התקנה-ב-codex) · [Gemini CLI](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#התקנה-ב-gemini-cli) · [סוכנים אחרים](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#סוכנים-אחרים)
 
-```
-/plugin marketplace add Explor3Universe/SearchPlus
-/plugin install searchplus@searchplus
-```
-
-התקנה ב-Codex:
-
-```bash
-codex plugin marketplace add Explor3Universe/SearchPlus
-codex plugin add searchplus@searchplus
-```
-
-התקנה ב-Gemini CLI:
-
-```bash
-gemini extensions install https://github.com/Explor3Universe/SearchPlus
-```
-
-הסקיל מופעל מעצמו בשאלות מתאימות. דרכים נוספות — בפרק [התקנה](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#התקנה).
+הסקיל מופעל מעצמו בשאלות מתאימות.
 
 ## פרטים נוספים
 
