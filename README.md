@@ -53,16 +53,16 @@ Gemini CLI:
 gemini extensions install https://github.com/Explor3Universe/SearchPlus
 ```
 
-The skill switches on by itself for suitable questions. Other ways to install are in [Installation](docs/DETAILS.md#installation).
+The skill switches on by itself for suitable questions. Other ways to install are in [Installation](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#installation).
 
 ## Read more
 
-- [Diagnosis: the main problems of AI agents' search](docs/DETAILS.md#diagnosis-the-main-problems)
-- [The full methodology and how the problems were solved](docs/DETAILS.md#the-new-methodology-and-how-the-problems-were-solved)
-- [Example from the tests](docs/DETAILS.md#example-from-the-tests)
-- [Test results](docs/DETAILS.md#test-results)
+- [Diagnosis: the main problems of AI agents' search](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#diagnosis-the-main-problems)
+- [The full methodology and how the problems were solved](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#the-new-methodology-and-how-the-problems-were-solved)
+- [Example from the tests](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#example-from-the-tests)
+- [Test results](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#test-results)
 - [Blind benchmark: 7 models, 252 answers](benchmark/README.md) · [interactive version](https://explor3universe.github.io/SearchPlus/)
-- [Limitations](docs/DETAILS.md#limitations)
+- [Limitations](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.md#limitations)
 - [Changelog](CHANGELOG.md)
 
 ## License

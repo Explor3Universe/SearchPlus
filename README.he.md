@@ -55,16 +55,16 @@ codex plugin add searchplus@searchplus
 gemini extensions install https://github.com/Explor3Universe/SearchPlus
 ```
 
-הסקיל מופעל מעצמו בשאלות מתאימות. דרכים נוספות — בפרק [התקנה](docs/DETAILS.he.md#התקנה).
+הסקיל מופעל מעצמו בשאלות מתאימות. דרכים נוספות — בפרק [התקנה](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#התקנה).
 
 ## פרטים נוספים
 
-- [אבחון: הבעיות העיקריות בחיפוש של סוכני AI](docs/DETAILS.he.md#אבחון-הבעיות-העיקריות)
-- [המתודולוגיה המלאה ואיך נפתרו הבעיות](docs/DETAILS.he.md#המתודולוגיה-החדשה-ואיך-נפתרו-הבעיות)
-- [דוגמה מהבדיקות](docs/DETAILS.he.md#דוגמה-מהבדיקות)
-- [תוצאות הבדיקות](docs/DETAILS.he.md#תוצאות-הבדיקות)
+- [אבחון: הבעיות העיקריות בחיפוש של סוכני AI](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#אבחון-הבעיות-העיקריות)
+- [המתודולוגיה המלאה ואיך נפתרו הבעיות](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#המתודולוגיה-החדשה-ואיך-נפתרו-הבעיות)
+- [דוגמה מהבדיקות](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#דוגמה-מהבדיקות)
+- [תוצאות הבדיקות](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#תוצאות-הבדיקות)
 - [בנצ'מרק עיוור: 7 מודלים, 252 תשובות](benchmark/README.md) · [גרסה אינטראקטיבית](https://explor3universe.github.io/SearchPlus/)
-- [מגבלות](docs/DETAILS.he.md#מגבלות)
+- [מגבלות](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.he.md#מגבלות)
 - [Changelog](CHANGELOG.md)
 
 ## רישיון

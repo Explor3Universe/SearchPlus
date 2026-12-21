@@ -111,7 +111,7 @@ In these runs the skill was forced on. A separate test checked whether it activa
 
 | File | Contents |
 |---|---|
-| [`data/runs.json`](data/runs.json) | One row per answer (252): configuration, arm, question title, judges' scores and criteria, factual errors found, built-in grader checks, searches, pages opened, tokens, cost, seconds |
-| [`data/paired_stats.json`](data/paired_stats.json) | Paired differences by slice: overall, configuration, model, effort level, question |
-| [`data/trigger.json`](data/trigger.json) | Activation test without a forced call |
-| [`data/judges.json`](data/judges.json) | Judge agreement |
+| [`data/runs.json`](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/benchmark/data/runs.json) | One row per answer (252): configuration, arm, question title, judges' scores and criteria, factual errors found, built-in grader checks, searches, pages opened, tokens, cost, seconds |
+| [`data/paired_stats.json`](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/benchmark/data/paired_stats.json) | Paired differences by slice: overall, configuration, model, effort level, question |
+| [`data/trigger.json`](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/benchmark/data/trigger.json) | Activation test without a forced call |
+| [`data/judges.json`](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/benchmark/data/judges.json) | Judge agreement |

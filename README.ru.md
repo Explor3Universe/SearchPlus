@@ -55,16 +55,16 @@ Gemini CLI:
 gemini extensions install https://github.com/Explor3Universe/SearchPlus
 ```
 
-Скилл включается сам на подходящих вопросах. Остальные способы — в разделе [«Установка»](docs/DETAILS.ru.md#установка).
+Скилл включается сам на подходящих вопросах. Остальные способы — в разделе [«Установка»](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#установка).
 
 ## Подробнее
 
-- [Диагностика: основные проблемы поиска у ИИ-агентов](docs/DETAILS.ru.md#диагностика-основные-проблемы)
-- [Методология целиком и как были решены проблемы](docs/DETAILS.ru.md#новая-методология-и-как-были-решены-проблемы)
-- [Пример из тестов](docs/DETAILS.ru.md#пример-из-тестов)
-- [Результаты тестов](docs/DETAILS.ru.md#результаты-тестов)
+- [Диагностика: основные проблемы поиска у ИИ-агентов](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#диагностика-основные-проблемы)
+- [Методология целиком и как были решены проблемы](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#новая-методология-и-как-были-решены-проблемы)
+- [Пример из тестов](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#пример-из-тестов)
+- [Результаты тестов](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#результаты-тестов)
 - [Слепой бенчмарк: 7 моделей, 252 ответа](benchmark/README.md) · [интерактивная версия](https://explor3universe.github.io/SearchPlus/)
-- [Ограничения](docs/DETAILS.ru.md#ограничения)
+- [Ограничения](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.ru.md#ограничения)
 - [Changelog](CHANGELOG.md)
 
 ## Лицензия

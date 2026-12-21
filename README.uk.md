@@ -55,16 +55,16 @@ Gemini CLI:
 gemini extensions install https://github.com/Explor3Universe/SearchPlus
 ```
 
-Скіл вмикається сам на відповідних запитаннях. Інші способи — у розділі [«Встановлення»](docs/DETAILS.uk.md#встановлення).
+Скіл вмикається сам на відповідних запитаннях. Інші способи — у розділі [«Встановлення»](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#встановлення).
 
 ## Докладніше
 
-- [Діагностика: основні проблеми пошуку в ШІ-агентів](docs/DETAILS.uk.md#діагностика-основні-проблеми)
-- [Методологія повністю і як було розв'язано проблеми](docs/DETAILS.uk.md#нова-методологія-і-як-було-розвязано-проблеми)
-- [Приклад із тестів](docs/DETAILS.uk.md#приклад-із-тестів)
-- [Результати тестів](docs/DETAILS.uk.md#результати-тестів)
+- [Діагностика: основні проблеми пошуку в ШІ-агентів](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#діагностика-основні-проблеми)
+- [Методологія повністю і як було розв'язано проблеми](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#нова-методологія-і-як-було-розвязано-проблеми)
+- [Приклад із тестів](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#приклад-із-тестів)
+- [Результати тестів](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#результати-тестів)
 - [Сліпий бенчмарк: 7 моделей, 252 відповіді](benchmark/README.md) · [інтерактивна версія](https://explor3universe.github.io/SearchPlus/)
-- [Обмеження](docs/DETAILS.uk.md#обмеження)
+- [Обмеження](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/docs/DETAILS.uk.md#обмеження)
 - [Changelog](CHANGELOG.md)
 
 ## Ліцензія
