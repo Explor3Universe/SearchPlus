@@ -2,6 +2,8 @@
 
 Run on 22 December 2026 with SearchPlus 1.2.5. Claude Opus 5.6 answered 9 research questions at `low`, `medium`, `high` and `xhigh` effort, once without the skill and once with it: 72 answers, graded by two blind judges.
 
+The same setup on the same day: [Sonnet 5.6](sonnet-5-6.md).
+
 ## Results
 
 <img width="1240" alt="Every square is one answer: 36 answers without the skill and 36 with it, by effort level" src="https://explor3universe.github.io/SearchPlus/img/opus-5-6.png" />
