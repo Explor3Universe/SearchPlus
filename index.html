@@ -133,6 +133,9 @@ window.dash = (function () {
 .sp-k-warn { background: var(--color-warn); }
 .sp-k-bad { background: var(--color-bad); }
 .sp-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+.sp-run { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.sp-run + .sp-run { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
+.sp-run h3 span { color: var(--color-fg-muted); font-weight: 400; font-size: var(--cds-font-size-caption); margin-left: var(--cds-gap-xs); }
 .sp-panel { display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
 .sp-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cds-gap-sm); }
 .sp-panel-head b { font-size: var(--cds-font-size-body); }
@@ -266,12 +269,31 @@ window.dash = (function () {
   <section class="sp-sec" id="visual">
     <div class="sp-visual" id="visual-waffle">
       <h2>Every square is one answer</h2>
-      <p class="sp-note">18 answers per model (9 questions × 2 effort levels). Hover a square for the question and score.</p>
+      <p class="sp-note">9 questions per effort level, each answered without and with the skill. Hover a square for the question and score.</p>
       <div class="sp-keys">
         <span class="sp-key"><i class="sp-k-ok"></i>Correct and verified at the primary source (3 of 3 from both judges)</span>
         <span class="sp-key"><i class="sp-k-warn"></i>Correct, but not fully verified</span>
         <span class="sp-key"><i class="sp-k-bad"></i>Wrong or misleading</span>
       </div>
+      <div class="sp-run" id="waffle-dec">
+        <h3>Opus 5.6 <span>22 December 2026 · SearchPlus 1.2.5 · 4 effort levels, 9 answers each</span></h3>
+      <div class="sp-panels">
+        <div class="sp-panel" id="waffle-dec-none">
+          <div class="sp-panel-head"><b>Without skill</b>
+            <span class="sp-panel-sum"><span class="sp-n-ok" data-draw="val" data-source="catsDec" data-field="verified" data-where="arm=none" data-fmt="int">—</span> verified · <span class="sp-n-warn" data-draw="val" data-source="catsDec" data-field="unverified" data-where="arm=none" data-fmt="int">—</span> correct, unverified · <span class="sp-n-bad" data-draw="val" data-source="catsDec" data-field="wrong" data-where="arm=none" data-fmt="int">—</span> wrong</span>
+          </div>
+          <div class="sp-waffle dash-skeleton" data-draw="waffle" data-arm="none" data-source="runsDec" data-group="effort" style="min-height: 100px"></div>
+        </div>
+        <div class="sp-panel" id="waffle-dec-forced">
+          <div class="sp-panel-head"><b>With skill</b>
+            <span class="sp-panel-sum"><span class="sp-n-ok" data-draw="val" data-source="catsDec" data-field="verified" data-where="arm=forced" data-fmt="int">—</span> verified · <span class="sp-n-warn" data-draw="val" data-source="catsDec" data-field="unverified" data-where="arm=forced" data-fmt="int">—</span> correct, unverified · <span class="sp-n-bad" data-draw="val" data-source="catsDec" data-field="wrong" data-where="arm=forced" data-fmt="int">—</span> wrong</span>
+          </div>
+          <div class="sp-waffle dash-skeleton" data-draw="waffle" data-arm="forced" data-source="runsDec" data-group="effort" style="min-height: 100px"></div>
+        </div>
+      </div>
+      </div>
+      <div class="sp-run" id="waffle-nov">
+        <h3>7 models <span>25 November 2026 · SearchPlus 1.1.1 · 2 effort levels, 18 answers per model</span></h3>
       <div class="sp-panels">
         <div class="sp-panel" id="waffle-none">
           <div class="sp-panel-head"><b>Without skill</b>
@@ -285,6 +307,7 @@ window.dash = (function () {
           </div>
           <div class="sp-waffle dash-skeleton" data-draw="waffle" data-arm="forced" data-source="runs"></div>
         </div>
+      </div>
       </div>
     </div>
 
@@ -613,6 +636,18 @@ dash.calc('cats', {
   }),
 });
 
+dash.calc('catsDec', {
+  inputs: ['runsDec'],
+  title: 'Answers by outcome, 22 December 2026 run',
+  description: 'The same three outcomes for the separate run of Opus 5.6 at four effort levels.',
+  fn: (runs) => ['none', 'forced'].map((arm) => {
+    const rs = runs.filter((r) => r.arm === arm);
+    const verified = rs.filter((r) => +r.full === 1).length;
+    const wrong = rs.filter((r) => +r.solved === 0).length;
+    return { arm, n: rs.length, verified, unverified: rs.length - verified - wrong, wrong };
+  }),
+});
+
 dash.calc('trust', {
   inputs: ['runs'],
   title: 'Cost of a verified answer',
@@ -730,11 +765,13 @@ dash.calc('trust', {
   const CAT_NAME = ['correct and verified', 'correct, not fully verified', 'wrong'];
   const catOf = (r) => (+r.full === 1 ? 0 : +r.solved === 1 ? 1 : 2);
   dash.draw('waffle', (el) => {
-    const d = dash.data('runs');
+    const d = dash.data(el.getAttribute('data-source') || 'runs');
     if (!status(el, d, 'chart')) return;
     const arm = el.getAttribute('data-arm');
     const rows = d.data.filter((r) => r.arm === arm);
-    const models = Array.from(new Set(d.data.map((r) => r.model)));
+    const key = el.getAttribute('data-group') || 'model';
+    const models = Array.from(new Set(d.data.map((r) => r[key])));
+    const most = d3.max(models, (m) => rows.filter((r) => r[key] === m).length);
     el.replaceChildren();
     const W = Math.max(280, el.clientWidth);
     const labelW = 78, countW = 40, per = 18;
@@ -743,11 +780,11 @@ dash.calc('trust', {
     const rowH = cell + 6;
     const H = models.length * rowH + 4;
     const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
-      .attr('aria-label', (arm === 'forced' ? 'With skill' : 'Without skill') + ': each of 126 answers as a square, by model; colour shows whether the answer is correct and verified');
+      .attr('aria-label', (arm === 'forced' ? 'With skill' : 'Without skill') + ': each of ' + rows.length + ' answers as a square, by ' + key + '; colour shows whether the answer is correct and verified');
     const t = tip(el);
     models.forEach((m, i) => {
       const y = i * rowH + 2;
-      const rs = rows.filter((r) => r.model === m).sort((a, b) => catOf(a) - catOf(b) || (a.effort < b.effort ? -1 : 1) || (a.question < b.question ? -1 : 1));
+      const rs = rows.filter((r) => r[key] === m).sort((a, b) => catOf(a) - catOf(b) || (a.effort < b.effort ? -1 : 1) || (a.question < b.question ? -1 : 1));
       svg.append('text').attr('x', labelW - 8).attr('y', y + cell / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(m);
       svg.append('g').selectAll('rect').data(rs).join('rect')
         .attr('x', (r, j) => labelW + j * cell).attr('y', y).attr('width', cell - gap).attr('height', cell - gap).attr('rx', Math.max(1.5, cell * 0.18))
@@ -755,7 +792,7 @@ dash.calc('trust', {
         .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); t.show([`${r.model} · ${r.effort}`, r.question, `${CAT_NAME[catOf(r)]}, score ${fmt.f1(+r.score)} of 3`], px, py); })
         .on('pointerleave', () => t.hide());
       const ok = rs.filter((r) => catOf(r) === 0).length;
-      svg.append('text').attr('x', labelW + per * cell + 6).attr('y', y + cell / 2).attr('dy', '0.32em').style('fill', 'var(--color-ok)').style('font-weight', 500).text(ok + '/' + rs.length);
+      svg.append('text').attr('x', labelW + most * cell + 6).attr('y', y + cell / 2).attr('dy', '0.32em').style('fill', 'var(--color-ok)').style('font-weight', 500).text(ok + '/' + rs.length);
     });
   });
 

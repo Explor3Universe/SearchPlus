@@ -4,6 +4,8 @@ Run on 22 December 2026 with SearchPlus 1.2.5. Claude Opus 5.6 answered 9 resear
 
 ## Results
 
+<img width="1240" alt="Every square is one answer: 36 answers without the skill and 36 with it, by effort level" src="https://explor3universe.github.io/SearchPlus/img/opus-5-6.png" />
+
 | Effort | Solved w/o | Solved with | Full marks w/o | Full marks with | Score w/o | Score with | Answers with errors w/o | Answers with errors with | $ per answer w/o | $ per answer with | Time w/o | Time with |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | low | 9/9 | 9/9 | 1/9 | **8/9** | 2.11 | **2.94** | 4 | 0 | $0.63 | $1.97 | 1.2 min | 2.1 min |
