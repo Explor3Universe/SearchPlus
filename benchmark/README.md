@@ -88,6 +88,20 @@ In these runs the skill was forced on. A separate test checked whether it activa
 - Haiku 5.5 did so in 13 of 15 runs at high effort and 7 of 15 at medium.
 - All 14 configurations kept it off in 12 of 12 runs where it was not needed.
 
+## Opus 5.6 at four effort levels (22 December 2026)
+
+A separate run with SearchPlus 1.2.5: 72 answers, the same method and judges, with question dates and reference answers updated to December.
+
+| Effort | Solved w/o | Solved with | Full marks w/o | Full marks with | Score w/o | Score with | $ per answer w/o | $ per answer with |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| low | 9/9 | 9/9 | 1/9 | **8/9** | 2.11 | **2.94** | $0.63 | $1.97 |
+| medium | 9/9 | 9/9 | 1/9 | **9/9** | 2.22 | **3.00** | $0.72 | $2.16 |
+| high | 9/9 | 9/9 | 3/9 | **9/9** | 2.50 | **3.00** | $0.96 | $2.65 |
+| xhigh | 9/9 | 9/9 | 4/9 | **9/9** | 2.61 | **3.00** | $1.38 | $3.32 |
+| **All** | 36/36 | 36/36 | 9/36 | **35/36** | 2.36 | **2.99** | $0.92 | $2.52 |
+
+Opus 5.6 solves every question even without the skill. With it, 35 of 36 answers are also verified at the primary source, against 9 without it. The skill version and the questions' dates differ from the November run, so the two tables are not directly comparable. [Full report, limitations and data](https://github.com/Explor3Universe/SearchPlus/blob/gh-pages/benchmark/opus-5-6.md)
+
 ## Method
 
 - **Questions.** 9 practical questions whose answers change over time: entry rules, transit, train schedules, hosting and API free tiers, CI pricing, certificate notices, OS updates. Each has an outdated-premise trap and a reference answer checked at the owners' sources on 19 November 2026.
