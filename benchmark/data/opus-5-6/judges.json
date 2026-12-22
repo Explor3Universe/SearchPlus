@@ -1,0 +1,18 @@
+{
+ "n": 72,
+ "score_exact": 0.875,
+ "score_within1": 1.0,
+ "solved_agree": 1.0,
+ "solved_kappa": null,
+ "adjudicated": 0,
+ "j1_mean": 2.694,
+ "j2_mean": 2.653,
+ "j1_solved_rate": 1.0,
+ "j2_solved_rate": 1.0,
+ "harness_vs_blind": {
+  "both": 28,
+  "blind_only": 44,
+  "harness_only": 0,
+  "neither": 0
+ }
+}

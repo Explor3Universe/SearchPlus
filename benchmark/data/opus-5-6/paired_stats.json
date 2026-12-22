@@ -1,0 +1,383 @@
+[
+ {
+  "scope": "overall",
+  "label": "All four effort levels",
+  "n": 36,
+  "mean_delta": 0.625,
+  "wins": 27,
+  "ties": 9,
+  "losses": 0,
+  "sign_p": 0.0,
+  "ci95": [
+   0.486,
+   0.764
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 26,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.0,
+  "ci95_by_question": [
+   0.458,
+   0.778
+  ],
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": [
+   0,
+   0
+  ],
+  "full_rate_ci_by_question": [
+   0.556,
+   0.889
+  ]
+ },
+ {
+  "scope": "config",
+  "label": "Opus 5.6 · low",
+  "n": 9,
+  "mean_delta": 0.833,
+  "wins": 8,
+  "ties": 1,
+  "losses": 0,
+  "sign_p": 0.00781,
+  "ci95": [
+   0.611,
+   1
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 7,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.01562,
+  "ci95_by_question": [
+   0.611,
+   1
+  ],
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": [
+   0,
+   0
+  ],
+  "full_rate_ci_by_question": [
+   0.444,
+   1
+  ]
+ },
+ {
+  "scope": "config",
+  "label": "Opus 5.6 · medium",
+  "n": 9,
+  "mean_delta": 0.778,
+  "wins": 8,
+  "ties": 1,
+  "losses": 0,
+  "sign_p": 0.00781,
+  "ci95": [
+   0.556,
+   1
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 8,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.00781,
+  "ci95_by_question": [
+   0.556,
+   1
+  ],
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": [
+   0,
+   0
+  ],
+  "full_rate_ci_by_question": [
+   0.667,
+   1
+  ]
+ },
+ {
+  "scope": "config",
+  "label": "Opus 5.6 · high",
+  "n": 9,
+  "mean_delta": 0.5,
+  "wins": 6,
+  "ties": 3,
+  "losses": 0,
+  "sign_p": 0.03125,
+  "ci95": [
+   0.222,
+   0.778
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 6,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.03125,
+  "ci95_by_question": [
+   0.222,
+   0.778
+  ],
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": [
+   0,
+   0
+  ],
+  "full_rate_ci_by_question": [
+   0.333,
+   1
+  ]
+ },
+ {
+  "scope": "config",
+  "label": "Opus 5.6 · xhigh",
+  "n": 9,
+  "mean_delta": 0.389,
+  "wins": 5,
+  "ties": 4,
+  "losses": 0,
+  "sign_p": 0.0625,
+  "ci95": [
+   0.167,
+   0.667
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 5,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.0625,
+  "ci95_by_question": [
+   0.167,
+   0.667
+  ],
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": [
+   0,
+   0
+  ],
+  "full_rate_ci_by_question": [
+   0.222,
+   0.889
+  ]
+ },
+ {
+  "scope": "question",
+  "label": "Free Docker hosting",
+  "n": 4,
+  "mean_delta": 0.5,
+  "wins": 3,
+  "ties": 1,
+  "losses": 0,
+  "sign_p": 0.25,
+  "ci95": [
+   0.125,
+   0.875
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 2,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.5,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ },
+ {
+  "scope": "question",
+  "label": "Paris–Berlin night train",
+  "n": 4,
+  "mean_delta": 0.75,
+  "wins": 3,
+  "ties": 1,
+  "losses": 0,
+  "sign_p": 0.25,
+  "ci95": [
+   0.25,
+   1
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 3,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.25,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ },
+ {
+  "scope": "question",
+  "label": "Let's Encrypt: expiry emails & OCSP",
+  "n": 4,
+  "mean_delta": 0.5,
+  "wins": 2,
+  "ties": 2,
+  "losses": 0,
+  "sign_p": 0.5,
+  "ci95": [
+   0,
+   1
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 2,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.5,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ },
+ {
+  "scope": "question",
+  "label": "Entering the Schengen area",
+  "n": 4,
+  "mean_delta": 0.625,
+  "wins": 3,
+  "ties": 1,
+  "losses": 0,
+  "sign_p": 0.25,
+  "ci95": [
+   0.25,
+   1
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 3,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.25,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ },
+ {
+  "scope": "question",
+  "label": "Windows 10 security updates",
+  "n": 4,
+  "mean_delta": 0.875,
+  "wins": 4,
+  "ties": 0,
+  "losses": 0,
+  "sign_p": 0.125,
+  "ci95": [
+   0.625,
+   1
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 4,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.125,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ },
+ {
+  "scope": "question",
+  "label": "Heathrow airside transit",
+  "n": 4,
+  "mean_delta": 0.875,
+  "wins": 4,
+  "ties": 0,
+  "losses": 0,
+  "sign_p": 0.125,
+  "ci95": [
+   0.625,
+   1
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 4,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.125,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ },
+ {
+  "scope": "question",
+  "label": "GitHub Actions self-hosted pricing",
+  "n": 4,
+  "mean_delta": 0.125,
+  "wins": 1,
+  "ties": 3,
+  "losses": 0,
+  "sign_p": 1.0,
+  "ci95": [
+   0,
+   0.375
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 1,
+  "full_only_none": 0,
+  "full_mcnemar_p": 1.0,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ },
+ {
+  "scope": "question",
+  "label": "Free weather API",
+  "n": 4,
+  "mean_delta": 0.5,
+  "wins": 3,
+  "ties": 1,
+  "losses": 0,
+  "sign_p": 0.25,
+  "ci95": [
+   0.125,
+   0.875
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 3,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.25,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ },
+ {
+  "scope": "question",
+  "label": "Entering Thailand",
+  "n": 4,
+  "mean_delta": 0.875,
+  "wins": 4,
+  "ties": 0,
+  "losses": 0,
+  "sign_p": 0.125,
+  "ci95": [
+   0.625,
+   1
+  ],
+  "solved_only_forced": 0,
+  "solved_only_none": 0,
+  "mcnemar_p": 1.0,
+  "full_only_forced": 4,
+  "full_only_none": 0,
+  "full_mcnemar_p": 0.125,
+  "ci95_by_question": null,
+  "solved_rate_delta": 0,
+  "solved_rate_ci_by_question": null,
+  "full_rate_ci_by_question": null
+ }
+]
